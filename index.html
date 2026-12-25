@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laporan Usaha Sticker</title>
+<!-- Meta Tag untuk Layar Utama / Homescreen HP (PWA) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Laporan Sticker">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- Ikon Logo #055847 dengan sticker & panah finansial putih -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMwNTU4NDciLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCwgNDgpIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik0gNjAgNDAgTCAzMzAgNDAgQyAzNzAgNDAsMzc1IDQ1LCAzNzUgODAgTCAzNzUgMjcwIEMgMzU1IDMxNSwgMzIwIDM1MCwgMjcwIDM3NSBMIDgwIDM3NSBDIDQ1IDM3NSwgNDAgMzcwLCA0MCAzMzAgTCA0MCA4MCBDIDQwIDQ1LCA0NSA0MCwgNjAgNDAgWiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHBhdGggZD0iTSAyNzAgMzc1IEMgMjY1IDMxNSwgMzE1IDI2NSwgMzc1IDI3MCBDIDM0MCAzMzAsIDMxMCAzNjAsIDI3MCAzNzUgWiIgZmlsbD0iI2M3ZWZlNiIvPgogICAgPHBhdGggZD0iTSA5NSAyODUgTCAxNzUgMTkwIEwgMjM1IDI0MCBMIDMxNSAxMzAiIHN0cm9rZT0iIzA1NTg0NyIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDI1MCAxMzAgTCAzMTUgMTMwIEwgMzE1IDE5NSIgc3Ryb2tlPSIjMDU1ODQ3IiBzdHJva2Utd2lkdGg9IjM0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMwNTU4NDciLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCwgNDgpIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik0gNjAgNDAgTCAzMzAgNDAgQyAzNzAgNDAsMzc1IDQ1LCAzNzUgODAgTCAzNzUgMjcwIEMgMzU1IDMxNSwgMzIwIDM1MCwgMjcwIDM3NSBMIDgwIDM3NSBDIDQ1IDM3NSwgNDAgMzcwLCA0MCAzMzAgTCA0MCA4MCBDIDQwIDQ1LCA0NSA0MCwgNjAgNDAgWiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHBhdGggZD0iTSAyNzAgMzc1IEMgMjY1IDMxNSwgMzE1IDI2NSwgMzc1IDI3MCBDIDM0MCAzMzAsIDMxMCAzNjAsIDI3MCAzNzUgWiIgZmlsbD0iI2M3ZWZlNiIvPgogICAgPHBhdGggZD0iTSA5NSAyODUgTCAxNzUgMTkwIEwgMjM1IDI0MCBMIDMxNSAxMzAiIHN0cm9rZT0iIzA1NTg0NyIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDI1MCAxMzAgTCAzMTUgMTMwIEwgMzE1IDE5NSIgc3Ryb2tlPSIjMDU1ODQ3IiBzdHJva2Utd2lkdGg9IjM0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --pine:#02382e;
+  --pine-2:#055847;
+  --pine-3:#0a705b;
+  --mint:#e4f6f2;
+  --mint-2:#c7efe6;
+  --accent:#10b981;
+  --accent-bright:#2dd4bf;
+  --lime:#a3e635;
+  --bg:#e9f4f1;
+  --sheet:#f4faf8;
+  --card:#ffffff;
+  --tx:#0a2520;
+  --mu:#5a756f;
+  --ln:#dbece8;
+  --wa:#b45309;
+  --wb:#fef3c7;
+  --rd:#dc2626;
+  --rb:#fee2e2;
+  --ok:#047857;
+  --ob:#d1fae5;
+  --shadow:0 8px 24px rgba(2,56,46,.06);
+  --shadow-lg:0 16px 36px rgba(2,56,46,.16);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;background:var(--bg)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--sheet);position:relative;overflow-x:hidden;box-shadow:0 0 40px rgba(2,56,46,.08)}
+button,select,input{font:inherit;color:var(--tx);min-width:0;max-width:100%}
+button{border:1px solid var(--ln);background:var(--card);padding:10px 14px;border-radius:16px;cursor:pointer;font-weight:500;transition:transform .14s cubic-bezier(.22,1,.36,1),background .18s ease,box-shadow .18s ease,border-color .18s ease}
+button:active{transform:scale(.96)}
+button.pri{background:linear-gradient(135deg,var(--pine-2),var(--pine));color:#fff;border:0;box-shadow:0 6px 16px rgba(2,56,46,.22)}
+button.pri:hover{box-shadow:0 8px 20px rgba(2,56,46,.3)}
+button.mint-btn{background:var(--mint);color:var(--pine);border:1px solid var(--mint-2);font-weight:600}
+input,select{width:100%;border:1px solid var(--ln);background:var(--card);border-radius:14px;padding:11px 12px;height:44px;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px;font-weight:500}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.mu{color:var(--mu);font-size:13px;overflow-wrap:anywhere}.neg{color:var(--rd)}
+
+/* Header Fintech Deep Forest */
+.top{
+  background:radial-gradient(circle at 88% 12%,rgba(45,212,191,.22) 0%,transparent 42%),linear-gradient(155deg,#02382e 0%,#055847 68%,#04493b 100%);
+  color:#fff;
+  padding:18px 18px 54px;
+  border-radius:0 0 34px 34px;
+  position:relative;
+  overflow:hidden;
+}
+.top::after{
+  content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+  border:34px solid rgba(255,255,255,.04);right:-70px;bottom:-90px;pointer-events:none;
+}
+.trow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.av{
+  width:44px;height:44px;flex:none;border-radius:15px;
+  background:var(--card);
+  color:#02382e;display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(16,185,129,.25);
+  object-fit:cover;border:none;padding:0;
+}
+.hi{flex:1;min-width:0;line-height:1.2}
+.hi small{opacity:.78;font-size:12px;display:block}
+.hi b{font-size:17px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.2px}
+.gl{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.gl:hover{background:rgba(255,255,255,.18)}
+.sq{width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:14px;flex:none}
+.bal{text-align:center;margin-top:20px;position:relative;z-index:1}
+.bal small{opacity:.8;font-size:13px;letter-spacing:.2px}
+.big{font-size:clamp(30px,9.5vw,44px);font-weight:800;letter-spacing:-1.2px;line-height:1.15;overflow-wrap:anywhere;margin-top:2px}
+.top .neg{color:#fecaca}
+.prow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px;position:relative;z-index:1}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:12.5px}
+.chip{width:auto;height:auto;border-radius:99px;padding:5px 12px;font-size:12.5px}
+.top .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.24)}.top .chip option{color:#0a2520}
+.acts{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;margin-top:18px;position:relative;z-index:1}
+.acts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:99px;font-size:13px;white-space:nowrap;font-weight:600}
+.acts button.hero-act{background:var(--mint);color:var(--pine);border:0;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.ttl{font-size:24px;font-weight:800;margin-top:16px;letter-spacing:-.4px;position:relative;z-index:1}
+
+/* Sheet Body */
+.sheetc{margin-top:-28px;border-radius:30px 30px 0 0;background:var(--sheet);padding:18px 16px 165px;position:relative;min-height:60vh;animation:fadeUp .28s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+h2{font-size:15.5px;font-weight:700;margin:20px 0 8px;color:var(--pine);letter-spacing:-.2px}
+
+/* Import Drop/Banner Card */
+.imp-card{
+  background:linear-gradient(135deg,#ffffff 0%,#eaf7f3 100%);
+  border:1.5px dashed rgba(5,88,71,.28);
+  border-radius:22px;padding:13px 14px;margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:transform .16s ease,border-color .18s,box-shadow .18s;
+}
+.imp-card:hover{border-color:var(--pine-2);box-shadow:var(--shadow)}
+.imp-card:active{transform:scale(.98)}
+.imp-ic{width:42px;height:42px;border-radius:14px;background:var(--pine);color:#a7f3d0;display:grid;place-items:center;flex:none}
+.imp-card .m b{font-size:14px;color:var(--pine)}
+
+/* Alert Card */
+.alert{border:1px solid #fcd34d;border-radius:22px;background:#fffbeb;padding:14px;box-shadow:0 6px 20px rgba(217,119,6,.08);margin-bottom:14px}
+.lnk{background:none;border:0;padding:8px 0 0;color:var(--pine-2);font-size:13px;font-weight:600;text-decoration:underline}
+.lnk2{background:none;border:0;padding:0;color:var(--pine-2);font-size:13px;font-weight:600}
+
+/* KPI Grid matching Fintech Tiles */
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kc{
+  display:flex;gap:10px;align-items:center;background:var(--card);
+  border:1px solid rgba(2,56,46,.05);border-radius:20px;padding:13px 12px;
+  min-width:0;box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .18s ease;
+}
+.kc:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(2,56,46,.09)}
+.kc .m{min-width:0;flex:1}.kc span{display:block;font-size:11.5px;color:var(--mu);font-weight:500}.kc b{display:block;font-size:14.5px;color:var(--tx);overflow-wrap:anywhere;margin-top:1px}
+.ib{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center}
+.c1{background:#e4f6f2;color:#055847}.c2{background:#d1fae5;color:#047857}.c3{background:#fef3c7;color:#b45309}.c4{background:#e0f2fe;color:#0369a1}.c5{background:#ede9fe;color:#6d28d9}.c6{background:#f1f5f9;color:#334155}
+
+/* Reference-style Progress Card (Great Deals / Wishlist look) */
+.prog-card{
+  background:var(--card);border-radius:22px;padding:14px;margin-bottom:10px;
+  border:1px solid rgba(2,56,46,.05);box-shadow:var(--shadow);
+}
+.pbar{
+  height:14px;border-radius:99px;margin-top:10px;overflow:hidden;
+  background:repeating-linear-gradient(-45deg,#ecf4f2,#ecf4f2 5px,#dcebe7 5px,#dcebe7 10px);
+}
+.pbar>i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#bef264,#10b981);
+  transition:width .5s cubic-bezier(.22,1,.36,1);
+}
+
+/* Lists */
+.tx{
+  display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:8px;
+  background:var(--card);border-radius:18px;border:1px solid rgba(2,56,46,.04);
+  box-shadow:0 4px 12px rgba(2,56,46,.03);cursor:pointer;
+  transition:transform .14s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.tx:hover{border-color:var(--mint-2);box-shadow:var(--shadow)}
+.tx:active{transform:scale(.98)}
+.av2{width:42px;height:42px;flex:none;border-radius:14px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.m{flex:1;min-width:0}.m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.m small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r{text-align:right;flex:none;max-width:46%}.r b{display:block;white-space:nowrap;font-size:14px}.r small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;font-weight:600}
+.st-ok{color:var(--ok)!important}.st-pen{color:var(--wa)!important}.st-ref{color:var(--rd)!important}
+.li{
+  display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid rgba(2,56,46,.05);border-radius:18px;padding:11px 12px;margin-bottom:8px;
+  box-shadow:0 4px 12px rgba(2,56,46,.03);cursor:pointer;
+  transition:transform .14s ease,border-color .16s ease;
+}
+.li:active{transform:scale(.98)}
+.ci{width:40px;height:40px;flex:none;border-radius:14px;background:var(--mint);color:var(--pine-2);display:grid;place-items:center}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--wb);color:var(--wa);white-space:nowrap}
+.tag.ok{background:var(--ob);color:var(--ok)}.tag.red{background:var(--rb);color:var(--rd)}.tag.dark{background:var(--pine);color:#a7f3d0}
+.card{background:var(--card);border:1px solid rgba(2,56,46,.05);border-radius:22px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form>*{min-width:0}.form .w{grid-column:1/-1}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}.kv:last-child{border:0}.kv span:first-child{min-width:0;color:var(--mu)}.kv b{color:var(--tx)}
+.seg{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}.seg button{padding:7px 14px;border-radius:99px;font-size:13px;background:var(--card);border:1px solid var(--ln)}.seg button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+
+/* Floating Capsule Bottom Nav (Reference IMG_2491) */
+#nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:20;pointer-events:none}
+.bar{
+  pointer-events:auto;max-width:492px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:center;
+  background:var(--pine);border-radius:30px;padding:9px 8px;
+  box-shadow:var(--shadow-lg);
+}
+.bar button{background:none;border:0;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:rgba(255,255,255,.62);min-width:0;border-radius:18px;font-weight:500}
+.bar button.on{color:#fff;font-weight:700}
+.bar button.on svg{stroke:#a7f3d0}
+.bar .fab{
+  width:56px;height:56px;padding:0;border-radius:50%;margin:-26px auto 0;justify-content:center;
+  color:var(--pine);background:linear-gradient(135deg,#6ee7b7 0%,#2dd4bf 100%);
+  box-shadow:0 0 0 5px var(--sheet),0 10px 24px rgba(16,185,129,.45);
+}
+.help{
+  pointer-events:auto;position:fixed;right:max(16px,calc(50% - 244px));
+  bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;
+  color:var(--pine);background:var(--card);border:1px solid var(--ln);
+  box-shadow:0 8px 20px rgba(2,56,46,.14);z-index:19;
+}
+
+/* Sheets */
+.ov{position:fixed;inset:0;background:rgba(2,30,25,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sh{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--sheet);border-radius:30px 30px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:slideUp .24s cubic-bezier(.22,1,.36,1)}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.grab{width:42px;height:4px;border-radius:9px;background:#c8dbd6;margin:0 auto 10px}
+.x{width:36px;height:36px;padding:0;font-size:20px;line-height:1;flex:none;border-radius:12px}
+.cnt{text-align:center;margin-top:8px;color:var(--mu)}.cnt span{font-weight:800;color:var(--pine);margin-right:6px}
+.cr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}.cr>span:first-child{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb{width:68px;flex:none;padding:7px 4px;border-radius:12px;font-weight:700;background:var(--mint);color:var(--pine);border-color:var(--mint-2)}.sb small{opacity:.75;font-weight:500;margin-left:3px}.sb.zero{background:var(--rb);color:var(--rd);border-color:#fecaca}
+.na{width:68px;flex:none;text-align:center;color:var(--mu);font-size:13px}
+#cl{max-height:28vh;overflow:auto;margin:6px 0 12px}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}.ct>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500}.ct b{min-width:24px;text-align:center}
+.sm{padding:5px 12px;border-radius:10px;height:auto;font-size:13px}
+details{margin:10px 0}summary{cursor:pointer;color:var(--pine-2);font-size:13.5px;font-weight:600;margin-bottom:8px}
+.gd{overflow-wrap:anywhere}.gd ol{padding-left:20px;margin:6px 0 12px}.gd li{margin-bottom:6px}.gd h3{font-size:14.5px;margin:14px 0 4px;color:var(--pine)}
+.armed{background:var(--rd)!important;color:#fff!important;border-color:var(--rd)!important}.del{color:var(--rd);border-color:#fecaca;background:#fff5f5}
+#toast{position:fixed;left:50%;bottom:146px;transform:translateX(-50%) translateY(10px);background:var(--pine);color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:500;opacity:0;transition:opacity .2s,transform .2s;z-index:60;pointer-events:none;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.banner{background:var(--wb);color:var(--wa);padding:9px 12px;border-radius:14px;margin:12px 16px 0;font-size:12.5px}
+.search-box{position:relative;margin-bottom:10px}
+.search-box input{padding-left:38px;border-radius:99px}
+.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
+.load-more{width:100%;margin-top:6px;background:var(--mint);color:var(--pine);border-color:var(--mint-2);font-weight:600}
+</style>
+</head>
+<body>
+<div class="app"><div id="hd" class="top"></div><div id="bn"></div><div id="view" class="sheetc"></div></div>
+<div id="nav"></div><div id="sheet"></div><div id="toast"></div>
+<input id="rf" type="file" accept=".json,application/json" style="display:none">
+<input id="imp-file" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none">
+
+<script>
+const STORAGE_KEY="laporan_usaha_sticker_v2";
+const CAT0=[["ACAB",14,8],["AREMA",10,13],["PERSIJA",null,47],["PERSIB",null,8],["PERSEBAYA",6,9],["BRAND 1",null,7],["BRAND 2",null,7],["OASIS",5,4],["RACING",5,6],["AWAYDAY",10,7],["PSHT",null,6],["MU",2,4],["ARSENAL",2,4],["BARCA",4,4],["LIVERPOOL",3,5],["BERNADYA",2,2],["HINDIA",4,4],["GRAFFITI",11,5],["KALCER",3,5],["ONE PIECE",8,7],["TWO STROKE",8,5],["PERSIB ASIA",null,5]].map(([n,M,L])=>({n,M,L}));
+const DEF={store:"Toko Sticker",base:"2026-12-03",min:10,catalog:CAT0,rates:{komisi:10,dinamis:8,growth:2.5,pajak:0.5},proses:1250,packing:1000,dkPct:4.67,iklanPct:15.79,
+ products:{L:{name:"Size L (A5)",price:16000,hpp:3500},M:{name:"Size M (A6)",price:12000,hpp:1750}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let cfg=clone(DEF),tab="home",month="all",flt="all",ordSearch="",ordLimit=60,sheet=null,editing=null,catIdx=null,lastDate="",lastLog=990,lastIds=[],lowOpen=false,cart=[],dr={};
+const D={orders:[],expenses:[],restocks:[]};
+const $=s=>document.querySelector(s);
+const rp=n=>(n<0?"-":"")+"Rp"+Math.abs(Math.round(n||0)).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const num=v=>Math.round(Number(v)||0);
+const parseNum=v=>{
+  if(typeof v==="number")return isFinite(v)?v:0;
+  let s=String(v??"").trim().replace(/[^\d.,-]/g,"");
+  if(!s||s==="-")return 0;
+  if(s.includes(",")&&s.includes(".")){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(s.includes(",")){
+    const parts=s.split(",");
+    if(parts.length===2&&parts[1].length<=2)s=s.replace(",",".");
+    else s=s.replace(/,/g,"");
+  }
+  const n=Number(s);
+  return isFinite(n)?n:0;
+};
+const MN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const fd=d=>{const p=(d||"").split("-");return p.length===3?(+p[2])+" "+MN[p[1]-1]:"-"};
+const newId=()=>"o"+Date.now()+Math.random().toString(36).slice(2,5);
+const showId=id=>/^o\d{13}[a-z0-9]{1,3}$/.test(id)?"":id;
+const ic={
+  home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  wallet:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 9V6a2 2 0 0 1 2-2h12v3"/><circle cx="16.5" cy="13.5" r="1.2"/>',
+  set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  up:'<path d="M7 17L17 7M9 7h8v8"/>',
+  down:'<path d="M17 7L7 17M15 17H7V9"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  ads:'<path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
+  print:'<rect x="6" y="3" width="12" height="6"/><rect x="4" y="9" width="16" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2-3 .8-3 2 1.3 2 3 2 3-.8 3-2"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.5"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'
+};
+const I=(n,z=21)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
+
+const logo_b64 = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMwNTU4NDciLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCwgNDgpIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik0gNjAgNDAgTCAzMzAgNDAgQyAzNzAgNDAsMzc1IDQ1LCAzNzUgODAgTCAzNzUgMjcwIEMgMzU1IDMxNSwgMzIwIDM1MCwgMjcwIDM3NSBMIDgwIDM3NSBDIDQ1IDM3NSwgNDAgMzcwLCA0MCAzMzAgTCA0MCA4MCBDIDQwIDQ1LCA0NSA0MCwgNjAgNDAgWiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHBhdGggZD0iTSAyNzAgMzc1IEMgMjY1IDMxNSwgMzE1IDI2NSwgMzc1IDI3MCBDID0zMCAzMzAsIDMxMCAzNjAsIDI3MCAzNzUgWiIgZmlsbD0iI2M3ZWZlNiIvPgogICAgPHBhdGggZD0iTSA5NSAyODUgTCAxNzUgMTkwIEwgMjM1IDI0MCBMIDMxNSAxMzAiIHN0cm9rZT0iIzA1NTg0NyIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDI1MCAxMzAgTCAzMTUgMTMwIEwgMzE1IDE5NSIgc3Ryb2tlPSIjMDU1ODQ3IiBzdHJva2Utd2lkdGg9IjM0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2g+Cjwvc3ZnPg==";
+
+/* Local Persistence */
+function merge(t,s){for(const k in s){if(Array.isArray(s[k]))t[k]=s[k];else if(s[k]&&typeof s[k]==="object")merge(t[k]=t[k]||{},s[k]);else t[k]=s[k]}}
+function persist(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({cfg,orders:D.orders,expenses:D.expenses,restocks:D.restocks}))}
+  catch(e){toast("Memori browser penuh, segera cadangkan JSON")}
+}
+function loadLocal(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+    const p=JSON.parse(raw);
+    if(p.cfg){cfg=clone(DEF);merge(cfg,p.cfg)}
+    if(Array.isArray(p.orders))D.orders=p.orders;
+    if(Array.isArray(p.expenses))D.expenses=p.expenses;
+    if(Array.isArray(p.restocks))D.restocks=p.restocks;
+  }catch(e){}
+}
+loadLocal();
+
+/* Calculations */
+const itemsOf=o=>o.items&&o.items.length?o.items:[{c:"-",s:"L",q:o.qL||0},{c:"-",s:"M",q:o.qM||0}].filter(i=>i.q>0);
+const subOf=o=>{
+  if(o.subtotalOverride!=null&&o.subtotalOverride!=="")return num(o.subtotalOverride);
+  const its=itemsOf(o);
+  return its.reduce((a,i)=>a+(i.q*(cfg.products[i.s]?cfg.products[i.s].price:0)),0);
+};
+function calc(o){
+  const r=cfg.rates,its=itemsOf(o),sub=subOf(o);
+  const est=sub-(r.komisi+r.dinamis+r.growth+r.pajak)/100*sub-cfg.proses-(o.logistik||0)+(o.dk||0)-(o.iklan||0);
+  const isRefund=!!o.refund;
+  const settled=!isRefund&&o.actual!=null&&o.actual!=="";
+  const payout=isRefund?0:(settled?num(o.actual):est);
+  const hpp=isRefund?0:(its.length&&!(its.length===1&&its[0].c==="-"&&its[0].q===0)?its.reduce((a,i)=>a+(i.q*(cfg.products[i.s]?cfg.products[i.s].hpp:0)),0)+cfg.packing:0);
+  return{sub,est,payout,hpp,laba:payout-hpp,settled,isRefund,variance:settled?num(o.actual)-est:0};
+}
+const defaults=sub=>({dk:Math.round(sub*cfg.dkPct/100),iklan:Math.round(sub*cfg.iklanPct/100)});
+const inM=d=>month==="all"||(d||"").startsWith(month);
+const months=()=>[...new Set([...D.orders,...D.expenses].map(x=>(x.date||"").slice(0,7)).filter(Boolean))].sort().reverse();
+function stats(){
+  const os=D.orders.filter(o=>inM(o.date));
+  const s={n:os.length,omzet:0,cair:0,pend:0,hpp:0,laba:0,iklan:0,unset:0,refund:0,top:{},days:{},feeSum:0,ex:D.expenses.filter(e=>inM(e.date)).reduce((a,e)=>a+e.amount,0)};
+  os.forEach(o=>{
+    const c=calc(o);
+    if(c.isRefund){s.refund++;return}
+    s.omzet+=c.sub;s.hpp+=c.hpp;s.laba+=c.laba;s.iklan+=num(o.iklan);
+    if(o.fees&&o.fees.total!=null)s.feeSum+=Math.abs(num(o.fees.total));
+    c.settled?s.cair+=c.payout:(s.pend+=c.payout,s.unset++);
+    itemsOf(o).forEach(i=>{if(i.c!=="-"&&i.q>0)s.top[i.c]=(s.top[i.c]||0)+i.q});
+    const d=s.days[o.date]=s.days[o.date]||{n:0,s:0,l:0};d.n++;d.s+=c.sub;d.l+=c.laba;
+  });
+  s.net=s.laba-s.ex;return s;
+}
+function smap(){
+  const m={};cfg.catalog.forEach(c=>["L","M"].forEach(z=>{if(c[z]!=null)m[c.n+"|"+z]=c[z]}));
+  D.restocks.forEach(r=>{const k=r.c+"|"+r.s;if(r.c&&k in m)m[k]+=r.qty});
+  D.orders.forEach(o=>{
+    if(o.skipStock||o.refund)return;
+    if((o.date||"")>=cfg.base)itemsOf(o).forEach(i=>{const k=i.c+"|"+i.s;if(k in m)m[k]-=i.q});
+  });
+  return m;
+}
+function lowItems(m){m=m||smap();return Object.keys(m).filter(k=>m[k]<=cfg.min).map(k=>({n:k.split("|")[0],s:k.split("|")[1],v:m[k]})).sort((a,b)=>a.v-b.v||a.n.localeCompare(b.n))}
+
+/* Data CRUD */
+function put(c,id,d,skipRender){const i=D[c].findIndex(x=>x.id===id),rec={...d,id};i<0?D[c].push(rec):D[c][i]=rec;persist();if(!skipRender)render()}
+function remove(c,id){D[c]=D[c].filter(x=>x.id!==id);persist();render()}
+function saveCfg(){persist();render()}
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
+
+/* TikTok Shop Excel (.xlsx) & CSV Importer */
+function normDate(v){
+  if(!v)return today();
+  if(typeof v==="number"){
+    const d=new Date(Math.round((v-25569)*86400*1000));
+    return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+  }
+  const s=String(v).trim();
+  const m=s.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if(m)return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+  const m2=s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if(m2)return `${m2[3]}-${m2[2].padStart(2,"0")}-${m2[1].padStart(2,"0")}`;
+  return today();
+}
+function pickCol(row,keys){
+  const rKeys=Object.keys(row);
+  for(const k of keys){
+    if(k in row)return row[k];
+    const f=rKeys.find(rk=>rk.trim().toLowerCase()===k.toLowerCase());
+    if(f!==undefined)return row[f];
+  }
+  return undefined;
+}
+function importRows(rows){
+  if(!rows||!rows.length)return toast("File kosong atau format tidak cocok");
+  const idxMap=new Map(D.orders.map((o,i)=>[String(o.id),i]));
+  let added=0,updated=0,refunded=0,skipped=0;
+  for(const row of rows){
+    const rawId=pickCol(row,["ID Pesanan/Penyesuaian","ID pesanan terkait","order_id","Order ID","No. Pesanan"]);
+    const id=String(rawId??"").trim().replace(/[^\w-]/g,"");
+    if(!id||id.length<5){skipped++;continue}
+    const rawDate=pickCol(row,["Waktu pembayaran pesanan","Waktu pemesanan","tanggal","Created Time","date"]);
+    const date=normDate(rawDate);
+    const actualRaw=pickCol(row,["Jumlah penyelesaian pembayaran","payout","Dana Cair","Settlement"]);
+    const actual=Math.round(parseNum(actualRaw));
+    const subRaw=pickCol(row,["Subtotal setelah diskon penjual","Total Pendapatan","subtotal","Harga"]);
+    const sub=Math.round(parseNum(subRaw));
+    const refundRaw=pickCol(row,["Total pengembalian dana setelah diskon","Pengembalian dana pembeli"]);
+    const refundAmt=Math.abs(Math.round(parseNum(refundRaw)));
+    const isRefund=(actual===0&&refundAmt>0);
+    const ongkir=Math.abs(Math.round(parseNum(pickCol(row,["Ongkir","logistik"]))));
+    const nso=Math.abs(Math.round(parseNum(pickCol(row,["Biaya Pengoptimalan Penjualan Bersih (NSO)","diskon_komisi"]))));
+    const voucherGmv=Math.abs(Math.round(parseNum(pickCol(row,["Voucher GMV Max"]))));
+    const pajakGmv=Math.abs(Math.round(parseNum(pickCol(row,["Pajak penjualan atas voucher GMV Max"]))));
+    const komisiAfil=Math.abs(Math.round(parseNum(pickCol(row,["Komisi Iklan Toko afiliasi"]))));
+    const komisiMitra=Math.abs(Math.round(parseNum(pickCol(row,["Komisi iklan toko Mitra Afiliasi"]))));
+    const iklan=komisiAfil+komisiMitra+Math.abs(Math.round(parseNum(pickCol(row,["iklan"]))));
+    const feeTotal=Math.abs(Math.round(parseNum(pickCol(row,["Total Biaya"]))));
+    const komisiPlat=Math.abs(Math.round(parseNum(pickCol(row,["Biaya komisi platform"]))));
+    const komisiDin=Math.abs(Math.round(parseNum(pickCol(row,["Komisi dinamis"]))));
+    const growth=Math.abs(Math.round(parseNum(pickCol(row,["Biaya layanan Program Growth Xtra"]))));
+    const proses=Math.abs(Math.round(parseNum(pickCol(row,["Biaya pemrosesan pesanan"]))));
+    const pph=Math.abs(Math.round(parseNum(pickCol(row,["PPh Pasal 22 dipungut"]))));
+
+    const fees={total:feeTotal,komisi:komisiPlat,dinamis:komisiDin,growth,proses,pajak:pph,nso,ongkir,voucherGmv,pajakGmv};
+    const existingIdx=idxMap.has(id)?idxMap.get(id):-1;
+    if(existingIdx>=0){
+      const old=D.orders[existingIdx];
+      D.orders[existingIdx]={
+        ...old,
+        date:date||old.date,
+        actual:isRefund?0:actual,
+        subtotalOverride:sub||old.subtotalOverride,
+        logistik:ongkir||old.logistik,
+        dk:nso||old.dk,
+        iklan:iklan||old.iklan,
+        refund:isRefund,
+        fees,
+        source:"tiktok_income"
+      };
+      updated++;
+    }else{
+      D.orders.push({
+        id,date,items:[{c:"-",s:"L",q:0}],skipStock:true,
+        subtotalOverride:sub,
+        logistik:ongkir,
+        dk:nso+voucherGmv+pajakGmv,
+        iklan,
+        actual:isRefund?0:actual,
+        refund:isRefund,
+        fees,
+        source:"tiktok_income"
+      });
+      idxMap.set(id,D.orders.length-1);
+      added++;
+    }
+    if(isRefund)refunded++;
+  }
+  persist();
+  render();
+  toast(`Selesai: ${added} baru, ${updated} diperbarui${refunded?`, ${refunded} refund`:""}`);
+}
+function handleImportFile(file){
+  if(!file)return;
+  const name=file.name.toLowerCase();
+  if(name.endsWith(".xlsx")||name.endsWith(".xls")){
+    if(typeof XLSX==="undefined")return toast("Library Excel belum termuat (cek koneksi internet)");
+    const r=new FileReader();
+    r.onload=e=>{
+      try{
+        const wb=XLSX.read(new Uint8Array(e.target.result),{type:"array"});
+        const shName=wb.SheetNames.find(n=>n.toLowerCase().includes("detail"))||wb.SheetNames[0];
+        const rows=XLSX.utils.sheet_to_json(wb.Sheets[shName],{defval:""});
+        importRows(rows);
+      }catch(err){toast("Gagal membaca file Excel")}
+    };
+    r.readAsArrayBuffer(file);
+  }else{
+    const r=new FileReader();
+    r.onload=e=>{
+      try{
+        const wb=XLSX.read(e.target.result,{type:"string"});
+        const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+        importRows(rows);
+      }catch(err){toast("Gagal membaca file CSV")}
+    };
+    r.readAsText(file,"utf-8");
+  }
+}
+
+/* Views */
+const monthSel=()=>`<select id="month" class="chip"><option value="all">Semua waktu</option>${months().map(m=>`<option ${m===month?"selected":""}>${m}</option>`).join("")}</select>`;
+const itLabel=o=>{
+  const its=itemsOf(o).filter(i=>i.q>0);
+  if(!its.length)return o.source==="tiktok_income"?"Pesanan TikTok Shop":"Pesanan";
+  return its.map(i=>(i.c==="-"?"":i.c+" ")+i.s+(i.q>1?" ×"+i.q:"")).join(", ");
+};
+function lowBanner(){
+  const L=lowItems();if(!L.length)return"";const show=lowOpen?L:L.slice(0,6);
+  return`<div class="alert"><div class="row sp"><span class="tag">${I("alert",13)} Stok menipis</span><span class="mu">${L.length} item ≤ ${cfg.min} pcs</span></div><div class="row" style="margin-top:9px;gap:6px">${show.map(x=>`<span class="tag ${x.v<=0?"red":""}">${esc(x.n)} ${x.s}: ${x.v}</span>`).join("")}</div>${L.length>6?`<button class="lnk" data-act="lowtog">${lowOpen?"Ringkas":"Lihat semua"}</button>`:""}</div>`;
+}
+const GR=["linear-gradient(135deg,#055847,#0d9488)","linear-gradient(135deg,#02382e,#059669)","linear-gradient(135deg,#0f766e,#10b981)","linear-gradient(135deg,#115e59,#2dd4bf)","linear-gradient(135deg,#064e3b,#34d399)"];
+const gradOf=k=>GR[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%GR.length];
+const byNew=(a,b)=>(b.date||"").localeCompare(a.date||"")||(b.id>a.id?1:-1);
+function txRow(o){
+  const c=calc(o),its=itemsOf(o),k=its[0]&&its[0].c!=="-"?its[0].c:(o.source==="tiktok_income"?"T":"#");
+  const stTxt=c.isRefund?"Refund":(c.settled?"Settled":"Pending");
+  const stCls=c.isRefund?"st-ref":(c.settled?"st-ok":"st-pen");
+  return`<div class="tx" data-edit="${esc(o.id)}"><div class="av2" style="background:${c.isRefund?"#dc2626":gradOf(k)}">${esc(k.charAt(0))}</div><div class="m"><b>${esc(itLabel(o))}</b><small>${fd(o.date)}${showId(o.id)?" · "+esc(o.id):""}</small></div><div class="r"><b class="${c.laba<0||c.isRefund?"neg":""}">${rp(c.isRefund?0:c.payout)}</b><small class="${stCls}">${stTxt}</small></div></div>`;
+}
+function importBanner(){
+  return`<div class="imp-card" data-act="import"><div class="imp-ic">${I("upload",20)}</div><div class="m"><b>Upload Laporan TikTok (.xlsx / .csv)</b><small>Otomatis update ID pesanan, settlement, ongkir & potongan biaya</small></div></div>`;
+}
+function vHome(){
+  const s=stats();
+  const settlePct=s.n-s.refund>0?Math.round(((s.n-s.refund-s.unset)/(s.n-s.refund))*100):0;
+  const latest=[...D.orders].sort(byNew).slice(0,6).map(txRow).join("");
+  const days=Object.keys(s.days).sort().reverse().slice(0,7).map(d=>`<div class="tx" style="cursor:default"><div class="av2" style="background:${gradOf(d)}">${+d.slice(8)}</div><div class="m"><b>${s.days[d].n} pesanan</b><small>${fd(d)}</small></div><div class="r"><b>${rp(s.days[d].s)}</b><small class="st-ok">laba ${rp(s.days[d].l)}</small></div></div>`).join("");
+  const top=Object.keys(s.top).sort((a,b)=>s.top[b]-s.top[a]).slice(0,5).map((k,i)=>`<div class="tx" style="cursor:default"><div class="av2" style="background:${gradOf(k)}">${i+1}</div><div class="m"><b>${esc(k)}</b></div><div class="r"><b>${s.top[k]} pcs</b></div></div>`).join("");
+  const kc=(cl,i,l,v)=>`<div class="kc"><div class="ib ${cl}">${I(i,19)}</div><div class="m"><span>${l}</span><b>${v}</b></div></div>`;
+  return`${importBanner()}${lowBanner()}
+  <div class="prog-card"><div class="row sp"><div><b style="font-size:14px;color:var(--pine)">Progress Settlement</b><div class="mu" style="font-size:12px">${s.n-s.refund-s.unset} dari ${Math.max(0,s.n-s.refund)} pesanan cair${s.refund?` · ${s.refund} refund`:""}</div></div><span class="tag dark">${settlePct}%</span></div><div class="pbar"><i style="width:${settlePct}%"></i></div></div>
+  <div class="kg">${kc("c1","up","Omzet",rp(s.omzet))}${kc("c2","down","Dana cair",rp(s.cair))}${kc("c3","clock","Belum settle",s.unset+" order")}${kc("c4","print","HPP + packing",rp(s.hpp))}${kc("c5","ads","Iklan",rp(s.iklan))}${kc("c6","coin","Pengeluaran",rp(s.ex))}</div>
+  <div class="row sp"><h2>Pesanan terbaru</h2><button class="lnk2" data-go="ord">Lihat semua</button></div>${latest||'<p class="mu">Belum ada pesanan. Upload file Excel/CSV atau ketuk tombol + di bawah.</p>'}
+  <h2>Per hari</h2>${days||'<p class="mu">Belum ada data.</p>'}${top?`<h2>Katalog terlaris</h2>${top}`:""}`;
+}
+function vOrd(){
+  const q=ordSearch.trim().toLowerCase();
+  const filtered=[...D.orders].filter(o=>{
+    const c=calc(o);
+    if(flt==="pen"&&(c.settled||c.isRefund))return false;
+    if(flt==="set"&&!c.settled)return false;
+    if(flt==="ref"&&!c.isRefund)return false;
+    if(q&&!(String(o.id).toLowerCase().includes(q)||itLabel(o).toLowerCase().includes(q)||(o.date||"").includes(q)))return false;
+    return true;
+  }).sort(byNew);
+  const shown=filtered.slice(0,ordLimit).map(txRow).join("");
+  const seg=[["all","Semua"],["pen","Pending"],["set","Settled"],["ref","Refund"]].map(([k,l])=>`<button class="${flt===k?"on":""}" data-flt="${k}">${l}</button>`).join("");
+  return`${importBanner()}
+  <div class="search-box">${I("search",17)}<input id="ord-q" placeholder="Cari Order ID, katalog, atau tanggal..." value="${esc(ordSearch)}"></div>
+  <div class="seg">${seg}</div>
+  <div class="mu" style="margin:-4px 2px 10px">${filtered.length} pesanan ditemukan</div>
+  ${shown||'<p class="mu">Tidak ada pesanan yang cocok.</p>'}
+  ${filtered.length>ordLimit?`<button class="load-more" data-act="more">Muat lebih banyak (${filtered.length-ordLimit} tersisa)</button>`:""}
+  <p class="mu" style="margin-top:12px">Ketuk pesanan untuk mengubah, melihat rincian biaya TikTok, atau mengisi payout aktual.</p>`;
+}
+function vStk(){
+  const m=smap(),tot=Object.values(m).reduce((a,b)=>a+b,0);
+  const chip=(c,z)=>{if(c[z]==null)return`<span class="mu" style="min-width:56px;text-align:center">${z} -</span>`;const v=m[c.n+"|"+z];return`<span class="tag ${v<=0?"red":v<=cfg.min?"":"ok"}" style="min-width:56px;text-align:center">${z} ${v}</span>`};
+  const rows=cfg.catalog.map((c,i)=>`<div class="li" data-cat="${i}"><div class="m"><b>${esc(c.n)}</b></div>${chip(c,"M")}${chip(c,"L")}</div>`).join("");
+  return`<div class="row sp" style="margin-top:6px"><h2 style="margin:0">Daftar katalog</h2><button class="pri" data-cat="new">+ Katalog</button></div><p class="mu" style="margin:6px 2px 10px">${cfg.catalog.length} katalog, total ${tot} lembar. Ketuk katalog untuk koreksi stok.</p>${rows}`;
+}
+function vFin(){
+  const s=stats(),pay=s.cair+s.pend,fee=s.feeSum||(s.omzet-pay-s.iklan);
+  const kv=(l,v,b)=>`<div class="kv"><span>${l}</span><${b?"b":"span"} class="${v<0&&b?"neg":""}">${rp(v)}</${b?"b":"span"}></div>`;
+  const rows=[...D.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.id>a.id?1:-1)).map(e=>`<div class="li" style="cursor:default"><div class="ci">${I("coin",20)}</div><div class="m"><b>${rp(e.amount)}</b><small>${fd(e.date)} · ${esc(e.cat)} ${esc(e.note||"")}</small></div><button class="sm del" data-del="expenses:${e.id}">Hapus</button></div>`).join("");
+  return`<div class="row sp" style="margin-top:6px"><h2 style="margin:0">Ringkasan</h2>${monthSel()}</div>
+  <div class="card" style="margin-top:10px">${kv("Omzet (harga jual)",s.omzet)}${kv("Total biaya / potongan TikTok",-fee)}${kv("Iklan / komisi iklan",-s.iklan)}${kv("Payout (cair + pending)",pay,1)}${kv("HPP + packing",-s.hpp)}${kv("Laba kotor",s.laba,1)}${kv("Pengeluaran lain",-s.ex)}${kv("Laba bersih",s.net,1)}</div>
+  <div class="card"><b>Catat pengeluaran</b><div class="form" style="margin-top:8px"><div><label>Tanggal</label><input id="x-date" type="date" value="${today()}"></div><div><label>Kategori</label><select id="x-cat"><option>Bahan baku</option><option>Iklan di luar GMV Max</option><option>Peralatan</option><option>Ongkir bahan</option><option>Lainnya</option></select></div><div><label>Nominal</label><input id="x-amt" type="number"></div><div><label>Catatan</label><input id="x-note"></div><div class="w"><button class="pri" data-act="save-x" style="width:100%">Simpan</button></div></div></div>
+  ${rows}
+  <div class="card"><div class="row"><button class="mint-btn" data-act="import">Impor Excel / CSV</button><button data-act="csv">Ekspor CSV</button><button data-act="json">Cadangkan JSON</button><button data-act="restore">Pulihkan JSON</button></div><p class="mu" style="margin-top:8px">Semua data tersimpan di browser ini. Cadangkan JSON secara rutin sebelum ganti HP atau hapus cache.</p></div>`;
+}
+function vSet(){
+  const r=cfg.rates,P=cfg.products,f=(id,l,v,st)=>`<div><label>${l}</label><input id="s-${id}" type="number" step="${st||1}" value="${v}"></div>`;
+  return`<div class="card"><div class="form"><div class="w"><label>Nama toko</label><input id="s-store" value="${esc(cfg.store)}"></div>${f("min","Notifikasi stok (pcs atau kurang)",cfg.min)}</div></div>
+  <div class="card"><b>Potongan TikTok (% dari subtotal)</b><div class="form" style="margin-top:8px">${f("komisi","Komisi platform %",r.komisi,.01)}${f("dinamis","Komisi dinamis %",r.dinamis,.01)}${f("growth","Growth Xtra %",r.growth,.01)}${f("pajak","Pajak ISR %",r.pajak,.01)}${f("proses","Pemrosesan (Rp)",cfg.proses)}${f("dkPct","Est. diskon komisi %",cfg.dkPct,.01)}${f("iklanPct","Est. iklan %",cfg.iklanPct,.01)}</div></div>
+  <div class="card"><b>Harga dan HPP</b><div class="form" style="margin-top:8px">${f("pL","Harga L (A5)",P.L.price)}${f("hL","HPP cetak L",P.L.hpp)}${f("pM","Harga M (A6)",P.M.price)}${f("hM","HPP cetak M",P.M.hpp)}${f("pack","Packing per order",cfg.packing)}</div></div>
+  <button class="pri" data-act="save-s" style="width:100%">Simpan pengaturan</button>`;
+}
+
+const TT={ord:"Pesanan",stk:"Stok",fin:"Keuangan",set:"Pengaturan"};
+function topHtml(){
+  const h=new Date().getHours(),g=h<11?"pagi":h<15?"siang":h<18?"sore":"malam";
+  const base=`<div class="trow"><img class="av" src="${logo_b64}" alt="Logo"><div class="hi"><small>Selamat ${g}</small><b>${esc(cfg.store)}</b></div><button class="gl sq" data-act="import" aria-label="Impor Excel atau CSV">${I("upload",19)}</button><button class="gl sq" data-go="set" aria-label="Pengaturan">${I("set",19)}</button></div>`;
+  if(tab!=="home")return base+`<div class="ttl">${TT[tab]}</div>`;
+  const s=stats();
+  return base+`<div class="bal"><small>Laba bersih</small><div class="big ${s.net<0?"neg":""}">${rp(s.net)}</div></div><div class="prow"><span class="pill">Dana pending <b>${rp(s.pend)}</b></span>${monthSel()}</div>
+  <div class="acts"><button class="hero-act" data-open="order">${I("plus",15)} Pesanan</button><button class="gl" data-go="ord" data-flt="pen">${I("clock",15)} Settle</button><button class="gl" data-act="import">${I("upload",15)} Impor</button></div>`;
+}
+function render(){
+  $("#hd").innerHTML=topHtml();
+  $("#view").innerHTML={home:vHome,ord:vOrd,stk:vStk,fin:vFin,set:vSet}[tab]();
+  const b=(k,i,l)=>`<button class="${tab===k?"on":""}" data-go="${k}">${I(i,21)}<span>${l}</span></button>`;
+  $("#nav").innerHTML=`<button class="help" data-open="guide" aria-label="Panduan penggunaan">${I("help",22)}</button><div class="bar">${b("home","home","Beranda")}${b("ord","receipt","Pesanan")}<button class="fab" data-open="order" aria-label="Tambah pesanan">${I("plus",28)}</button>${b("stk","box","Stok")}${b("fin","wallet","Keuangan")}</div>`;
+}
+
+/* Sheets */
+const ov=(t,body)=>`<div class="ov"><div class="sh"><div class="grab"></div><div class="row sp" style="margin-bottom:8px"><b style="font-size:17px;color:var(--pine)">${t}</b><button class="x" data-close>&times;</button></div>${body}</div></div>`;
+const dayCount=()=>D.orders.filter(o=>o.date===(lastDate||today())).length;
+function openOrder(o){
+  editing=o||null;cart=o?itemsOf(o).filter(i=>i.q>0).map(i=>({...i})):[];
+  dr=o?{id:showId(o.id),date:o.date,log:o.logistik||0,dk:o.dk||0,ik:o.iklan||0,act:o.actual??"",dkT:1,ikT:1}:{id:"",date:lastDate||today(),log:lastLog,dk:0,ik:0,act:"",dkT:0,ikT:0};
+  sheet="order";renderSheet();
+}
+function openCat(i){catIdx=i;sheet="cat";renderSheet()}
+function renderSheet(){
+  const el=$("#sheet");if(!sheet){el.innerHTML="";return}
+  if(sheet==="guide"){
+    el.innerHTML=ov("Panduan penggunaan",`<div class="gd">
+    <h3>0. Pasang di Layar Utama HP (Homescreen)</h3><ol><li>Buka di browser HP Anda (Safari di iOS atau Chrome di Android).</li><li>Ketuk tombol <b>Bagikan / Share</b> (di iOS) atau <b>Menu titik tiga</b> (di Android).</li><li>Pilih <b>Tambahkan ke Layar Utama (Add to Home Screen)</b>.</li><li>Aplikasi akan muncul di layar utama HP Anda dengan ikon sticker finansial emerald eksklusif dan berjalan mandiri layaknya aplikasi native!</li></ol>
+    <h3>1. Impor Laporan TikTok (.xlsx / .csv)</h3><ol><li>Ketuk ikon upload di pojok kanan atas atau banner <b>Upload Laporan TikTok</b> di Beranda / Pesanan.</li><li>Pilih file <b>income_....xlsx</b> langsung dari Seller Center (sheet <i>Detail pesanan</i>) atau file CSV.</li><li>Sistem otomatis memperbarui <b>Order ID</b>, tanggal bayar/pesan, status <b>Settled / Refund</b>, ongkir, NSO, dan rincian potongan biaya.</li><li>Stok katalog tidak dikurangi otomatis oleh file income karena kolom produk di file tersebut kosong (<code>/</code>).</li></ol>
+    <h3>2. Mencatat pesanan manual</h3><ol><li>Ketuk tombol <b>+</b> di tengah bawah, pilih katalog L/M, lalu simpan.</li></ol>
+    <h3>3. Cadangan</h3><ol><li>Buka tab <b>Keuangan</b> untuk Ekspor CSV atau Cadangkan/Pulihkan JSON.</li></ol></div>`);return;
+  }
+  if(sheet==="cat"){
+    const nw=catIdx==="new",c=nw?{n:"",L:0,M:0}:cfg.catalog[catIdx],m=smap(),vL=nw?0:m[c.n+"|L"],vM=c.M==null?"":(nw?0:m[c.n+"|M"]);
+    el.innerHTML=ov(nw?"Katalog baru":"Stok "+esc(c.n),`<div class="form"><div class="w"><label>Nama katalog</label><input id="c-n" value="${esc(c.n)}" ${nw?"":"disabled"}></div>
+    <div class="w"><label>Ada size M?</label><select id="c-hm"><option value="1" ${c.M!=null||nw?"selected":""}>Ada</option><option value="0" ${!nw&&c.M==null?"selected":""}>Tidak ada</option></select></div>
+    <div><label>Stok L (A5)</label><input id="c-L" type="number" value="${vL}"></div><div><label>Stok M (A6)</label><input id="c-M" type="number" value="${vM===""&&nw?0:vM}"></div></div>
+    <p class="mu">Isi dengan jumlah stok yang ada sekarang. Selisihnya dicatat otomatis sebagai koreksi.</p>
+    <div class="row"><button class="pri" data-act="save-c" style="flex:1">Simpan</button>${nw?"":`<button class="del" data-del="cat:${catIdx}">Hapus katalog</button>`}</div>`);return;
+  }
+  const o=editing,g=dr;
+  const feeHtml=o&&o.fees?`<div class="card" style="padding:11px 13px;margin:10px 0"><b style="font-size:13px;color:var(--pine)">Rincian Biaya TikTok (dari Excel)</b>
+    <div class="kv"><span>Komisi platform</span><span>${rp(-o.fees.komisi)}</span></div>
+    <div class="kv"><span>Komisi dinamis</span><span>${rp(-o.fees.dinamis)}</span></div>
+    <div class="kv"><span>Growth Xtra</span><span>${rp(-o.fees.growth)}</span></div>
+    <div class="kv"><span>Pemrosesan pesanan</span><span>${rp(-o.fees.proses)}</span></div>
+    <div class="kv"><span>Ongkir</span><span>${rp(-o.fees.ongkir)}</span></div>
+    <div class="kv"><span>PPh Pasal 22</span><span>${rp(-o.fees.pajak)}</span></div>
+    <div class="kv"><span>NSO</span><span>${rp(-o.fees.nso)}</span></div>
+    <div class="kv"><span>Total Biaya</span><b>${rp(-o.fees.total)}</b></div></div>`:"";
+  el.innerHTML=ov(o?"Ubah / settle pesanan":"Tambah pesanan",`<div class="form"><div><label>Tanggal</label><input id="o-date" type="date" value="${g.date}"></div><div><label>Logistik</label><select id="o-zone"><option value="990" ${g.log===990?"selected":""}>990 (Jawa)</option><option value="690" ${g.log===690?"selected":""}>690</option><option value="x" ${![990,690].includes(g.log)?"selected":""}>Lainnya</option></select></div></div>
+  ${o?"":`<div class="cnt" style="margin:8px 0 0"><span id="q-n" style="font-size:20px">${dayCount()}</span>pesanan di tanggal ini</div>`}
+  <input id="o-q" placeholder="Cari katalog..." style="margin-top:10px"><div id="cl"></div><b>Isi pesanan</b><div id="cart"></div>
+  ${feeHtml}
+  <details ${o?"open":""}><summary>Detail (opsional)</summary><div class="form"><div class="w"><label>Order ID TikTok</label><input id="o-id" value="${esc(g.id)}" placeholder="boleh kosong" ${o?"disabled":""}></div><div><label>Nominal logistik</label><input id="o-log" type="number" value="${g.log}"></div><div><label>Diskon komisi / NSO</label><input id="o-dk" type="number" value="${g.dk}"></div><div><label>Iklan GMV Max</label><input id="o-ik" type="number" value="${g.ik}"></div><div><label>Payout aktual</label><input id="o-act" type="number" placeholder="kosong = pending" value="${g.act}"></div></div></details>
+  <div id="prev" class="mu" style="margin:6px 0 10px"></div>
+  <div class="row"><button class="pri" data-act="save-o" style="flex:1">${o?"Simpan perubahan":"Simpan pesanan"}</button>${o?`<button class="del" data-del="orders:${esc(o.id)}">Hapus</button>`:`<button data-act="undo">Batalkan terakhir</button>`}</div>`);
+  const q=id=>$("#o-"+id);
+  q("zone").onchange=e=>{if(e.target.value!=="x"){q("log").value=e.target.value;lastLog=num(e.target.value)}prev()};
+  q("date").onchange=e=>{lastDate=e.target.value;if($("#q-n"))$("#q-n").textContent=dayCount()};
+  q("q").oninput=renderCl;
+  ["log","dk","ik","act"].forEach(k=>q(k).oninput=()=>{if(k==="dk")dr.dkT=1;if(k==="ik")dr.ikT=1;prev()});
+  renderCl();renderCart();
+}
+function renderCl(){if(!$("#cl"))return;const m=smap(),f=($("#o-q").value||"").toLowerCase();
+  $("#cl").innerHTML=cfg.catalog.filter(c=>c.n.toLowerCase().includes(f)).map(c=>`<div class="cr"><span>${esc(c.n)}</span>${["M","L"].map(z=>c[z]==null?`<span class="na">${z} -</span>`:`<button class="sb ${m[c.n+"|"+z]<=0?"zero":""}" data-add="${esc(c.n)}|${z}">${z}<small>${m[c.n+"|"+z]}</small></button>`).join("")}</div>`).join("")||'<p class="mu">Katalog tidak ditemukan.</p>'}
+function renderCart(){if(!$("#cart"))return;
+  $("#cart").innerHTML=cart.length?cart.map((it,i)=>`<div class="ct"><span>${it.c==="-"?"(lama)":esc(it.c)} ${it.s}</span><span class="row"><button class="sm" data-dec="${i}">-</button><b>${it.q}</b><button class="sm" data-inc="${i}">+</button></span></div>`).join(""):'<p class="mu" style="margin:4px 0">Ketuk L atau M pada katalog untuk menambah.</p>';
+  const d=defaults(subOf(readOrder()));if(!dr.dkT)$("#o-dk").value=d.dk;if(!dr.ikT)$("#o-ik").value=d.iklan;prev()}
+function readOrder(){const g=id=>$("#o-"+id)?$("#o-"+id).value:"";return{id:g("id").trim(),date:g("date"),items:cart.map(i=>({c:i.c,s:i.s,q:i.q})),subtotalOverride:editing&&!cart.length?editing.subtotalOverride:null,logistik:num(g("log")),dk:num(g("dk")),iklan:num(g("ik")),actual:g("act")===""?"":num(g("act")),refund:editing?editing.refund:false}}
+function prev(){if(!$("#prev"))return;const c=calc(readOrder());$("#prev").textContent=`Subtotal ${rp(c.sub)} | payout ${rp(c.payout)} | HPP ${rp(c.hpp)} | laba ${rp(c.laba)}`}
+function closeSheet(){sheet=null;editing=null;renderSheet()}
+
+function act(a){
+  if(a==="lowtog"){lowOpen=!lowOpen;render()}
+  else if(a==="more"){ordLimit+=60;render()}
+  else if(a==="import"){$("#imp-file").click()}
+  else if(a==="undo"){const id=lastIds.pop();if(!id)return toast("Tidak ada yang dibatalkan");remove("orders",id);if($("#q-n"))$("#q-n").textContent=dayCount();renderCl();toast("Pesanan terakhir dibatalkan")}
+  else if(a==="save-o"){
+    const o=readOrder();if(!o.items.length&&!editing)return toast("Pilih katalog dulu");
+    const cl=o.id.replace(/[^A-Za-z0-9_-]/g,"");
+    if(!editing&&cl&&D.orders.some(x=>x.id===cl))return toast("Order ID ini sudah ada");
+    const id=editing?editing.id:(cl||newId()),d={...(editing||{}),...o};delete d.id;
+    lastDate=o.date;if(o.logistik===990||o.logistik===690)lastLog=o.logistik;
+    const names=o.items.map(i=>i.c+"|"+i.s);put("orders",id,d);
+    if(editing){closeSheet();toast("Tersimpan")}
+    else{lastIds.push(id);cart=[];dr.dkT=0;dr.ikT=0;$("#o-id").value="";$("#o-act").value="";renderCart();renderCl();$("#q-n").textContent=dayCount();
+      const lo=lowItems().filter(x=>names.includes(x.n+"|"+x.s));toast(lo.length?`Stok ${lo[0].n} ${lo[0].s} tinggal ${lo[0].v}`:"Pesanan tersimpan")}
+  }
+  else if(a==="save-c"){
+    const nw=catIdx==="new",n=nw?$("#c-n").value.trim().toUpperCase():cfg.catalog[catIdx].n,hm=$("#c-hm").value==="1",L=num($("#c-L").value),M=num($("#c-M").value);
+    if(!n)return toast("Isi nama katalog");if(nw&&cfg.catalog.some(c=>c.n===n))return toast("Nama katalog sudah ada");
+    if(nw)cfg.catalog.push({n,L,M:hm?M:null});
+    else{const m=smap(),c=cfg.catalog[catIdx];
+      [["L",L,true],["M",M,hm]].forEach(([z,t,on])=>{if(!on){if(z==="M")c.M=null;return}
+        if(c[z]==null){c[z]=t;return}
+        const diff=t-m[n+"|"+z];if(diff)put("restocks","r"+Date.now()+z,{date:today(),c:n,s:z,qty:diff,note:"koreksi stok"},true)})}
+    saveCfg();closeSheet();toast("Stok tersimpan");
+  }
+  else if(a==="save-x"){const m=num($("#x-amt").value);if(!m)return toast("Isi nominal");put("expenses","x"+Date.now(),{date:$("#x-date").value||today(),cat:$("#x-cat").value,amount:m,note:$("#x-note").value});toast("Pengeluaran dicatat")}
+  else if(a==="save-s"){const v=id=>Number($("#s-"+id).value)||0;
+    cfg.store=$("#s-store").value.trim()||DEF.store;cfg.min=v("min");cfg.rates={komisi:v("komisi"),dinamis:v("dinamis"),growth:v("growth"),pajak:v("pajak")};cfg.proses=v("proses");cfg.packing=v("pack");cfg.dkPct=v("dkPct");cfg.iklanPct=v("iklanPct");
+    cfg.products.L.price=v("pL");cfg.products.L.hpp=v("hL");cfg.products.M.price=v("pM");cfg.products.M.hpp=v("hM");saveCfg();toast("Pengaturan tersimpan")}
+  else if(a==="json")exportAll();else if(a==="restore"){$("#rf").click()}else if(a==="csv")exportCsv();
+}
+function saveFile(name,text,mime){
+  const b=new Blob([text],{type:mime});const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function allData(){const o=n=>{const m={};D[n].forEach(r=>{const{id,...rest}=r;m[id]=rest});return m};return{app:"stok-untung",v:2,date:new Date().toISOString(),data:{orders:o("orders"),expenses:o("expenses"),restocks:o("restocks"),config:{main:{cfg}}}}}
+function exportAll(){saveFile("backup-stok-untung-"+today()+".json",JSON.stringify(allData()),"application/json");toast("Cadangan JSON diunduh")}
+function restore(file){
+  if(!file)return;const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const p=JSON.parse(e.target.result);const d=p.data||p;
+      if(d.config&&d.config.main&&d.config.main.cfg){cfg=clone(DEF);merge(cfg,d.config.main.cfg)}
+      if(d.orders)D.orders=Array.isArray(d.orders)?d.orders:Object.entries(d.orders).map(([id,v])=>({...v,id}));
+      if(d.expenses)D.expenses=Array.isArray(d.expenses)?d.expenses:Object.entries(d.expenses).map(([id,v])=>({...v,id}));
+      if(d.restocks)D.restocks=Array.isArray(d.restocks)?d.restocks:Object.entries(d.restocks).map(([id,v])=>({...v,id}));
+      persist();render();toast("Data berhasil dipulihkan");
+    }catch(err){toast("File JSON tidak valid")}
+  };
+  r.readAsText(file);
+}
+function exportCsv(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const L=[["order_id","tanggal","isi","subtotal","logistik","diskon_komisi","iklan","status","payout","hpp","laba"].join(",")].concat(D.orders.map(o=>{const c=calc(o);return[q(showId(o.id)),o.date,q(itLabel(o)),c.sub,o.logistik||0,o.dk||0,o.iklan||0,c.isRefund?"refund":(c.settled?"settled":"pending"),Math.round(c.payout),c.hpp,Math.round(c.laba)].join(",")}));
+  saveFile("pesanan-"+today()+".csv",L.join("\n"),"text/csv");toast("CSV diunduh");
+}
+function delTap(t,key){
+  if(t.dataset.arm){clearTimeout(+t.dataset.arm);const i=key.indexOf(":"),c=key.slice(0,i),id=key.slice(i+1);
+    if(c==="cat"){cfg.catalog.splice(+id,1);saveCfg();closeSheet();toast("Katalog dihapus")}else{remove(c,id);if(sheet==="order")closeSheet()}return}
+  const old=t.innerHTML;t.classList.add("armed");t.textContent="Yakin hapus?";t.dataset.arm=setTimeout(()=>{t.classList.remove("armed");t.innerHTML=old;delete t.dataset.arm},2800);
+}
+
+document.addEventListener("click",e=>{
+  if(e.target.classList&&e.target.classList.contains("ov"))return closeSheet();
+  const t=e.target.closest("[data-go],[data-open],[data-edit],[data-cat],[data-close],[data-del],[data-add],[data-inc],[data-dec],[data-act],[data-flt]");if(!t)return;const d=t.dataset;
+  if(d.go){tab=d.go;if(d.flt)flt=d.flt;ordLimit=60;render();scrollTo({top:0,behavior:"smooth"})}
+  else if(d.flt){flt=d.flt;ordLimit=60;render()}
+  else if(d.open==="order")openOrder(null);
+  else if(d.open){sheet=d.open;renderSheet()}
+  else if(d.edit)openOrder(D.orders.find(o=>o.id===d.edit));
+  else if(d.cat)openCat(d.cat==="new"?"new":+d.cat);
+  else if(d.close!==undefined)closeSheet();
+  else if(d.del)delTap(t,d.del);
+  else if(d.add){const[c,z]=d.add.split("|"),f=cart.find(i=>i.c===c&&i.s===z);f?f.q++:cart.push({c,s:z,q:1});renderCart()}
+  else if(d.inc!==undefined){cart[+d.inc].q++;renderCart()}
+  else if(d.dec!==undefined){const i=+d.dec;if(--cart[i].q<=0)cart.splice(i,1);renderCart()}
+  else if(d.act)act(d.act);
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="ord-q"){ordSearch=e.target.value;ordLimit=60;const pos=e.target.selectionStart;render();const inp=$("#ord-q");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="month"){month=e.target.value;render()}
+  if(e.target.id==="rf"){restore(e.target.files[0]);e.target.value=""}
+  if(e.target.id==="imp-file"){handleImportFile(e.target.files[0]);e.target.value=""}
+});
+render();
+</script>
+</body>
+</html>
