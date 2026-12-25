@@ -13,6 +13,7 @@
 <!-- Ikon Logo #055847 dengan sticker & panah finansial putih -->
 <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%23055847%27/%3E%3Cg%20transform%3D%27translate(64%2C64)%27%3E%3Cpath%20d%3D%27M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%27%20fill%3D%27%23ffffff%27/%3E%3Cpath%20d%3D%27M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%27%20fill%3D%27%23c7efe6%27/%3E%3Cpath%20d%3D%27M62%20246l76-86%2058%2046%2086-102%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M224%20104h58v58%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%23055847%27/%3E%3Cg%20transform%3D%27translate(64%2C64)%27%3E%3Cpath%20d%3D%27M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%27%20fill%3D%27%23ffffff%27/%3E%3Cpath%20d%3D%27M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%27%20fill%3D%27%23c7efe6%27/%3E%3Cpath%20d%3D%27M62%20246l76-86%2058%2046%2086-102%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M224%20104h58v58%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/g%3E%3C/svg%3E">
+  
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -289,7 +290,6 @@ const I=(n,z=21)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="non
 
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#055847"/><g transform="translate(64,64)"><path d="M24 16h280c22 0 36 14 36 36v188c-22 44-56 78-100 100H24c-22 0-36-14-36-36V52c0-22 14-36 36-36z" fill="#ffffff"/><path d="M240 340c4-56 44-96 100-100-22 44-56 78-100 100z" fill="#c7efe6"/><path d="M62 246l76-86 58 46 86-102" fill="none" stroke="#055847" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 104h58v58" fill="none" stroke="#055847" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 const logo_b64 = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_SVG);
-
 /* Local Persistence */
 function merge(t,s){for(const k in s){if(Array.isArray(s[k]))t[k]=s[k];else if(s[k]&&typeof s[k]==="object")merge(t[k]=t[k]||{},s[k]);else t[k]=s[k]}}
 function persist(){
