@@ -5,6 +5,12 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laporan Usaha Sticker</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Laporan Sticker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23055847%22/%3E%3Cg%20transform%3D%22translate(64,64)%22%3E%3Cpath%20d%3D%22M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%22%20fill%3D%22%23c7efe6%22/%3E%3Cpath%20d%3D%22M62%20246l76-86%2058%2046%2086-102%22%20fill%3D%22none%22%20stroke%3D%22%23055847%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M224%20104h58v58%22%20fill%3D%22none%22%20stroke%3D%22%23055847%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23055847%22/%3E%3Cg%20transform%3D%22translate(64,64)%22%3E%3Cpath%20d%3D%22M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%22%20fill%3D%22%23c7efe6%22/%3E%3Cpath%20d%3D%22M62%20246l76-86%2058%2046%2086-102%22%20fill%3D%22none%22%20stroke%3D%22%23055847%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M224%20104h58v58%22%20fill%3D%22none%22%20stroke%3D%22%23055847%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -68,9 +74,8 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px;font-weig
 .trow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .av{
   width:44px;height:44px;flex:none;border-radius:15px;
-  background:linear-gradient(135deg,#2dd4bf,#10b981);
-  color:#02382e;display:grid;place-items:center;font-weight:800;font-size:18px;
-  box-shadow:0 6px 16px rgba(16,185,129,.35);
+  background:#055847;display:block;object-fit:cover;
+  box-shadow:0 6px 16px rgba(16,185,129,.25);
 }
 .hi{flex:1;min-width:0;line-height:1.2}
 .hi small{opacity:.78;font-size:12px;display:block}
@@ -578,7 +583,7 @@ function vSet(){
 const TT={ord:"Pesanan",stk:"Stok",fin:"Keuangan",set:"Pengaturan"};
 function topHtml(){
   const h=new Date().getHours(),g=h<11?"pagi":h<15?"siang":h<18?"sore":"malam";
-  const base=`<div class="trow"><div class="av">${esc((cfg.store||"T").trim().charAt(0).toUpperCase())}</div><div class="hi"><small>Selamat ${g}</small><b>${esc(cfg.store)}</b></div><button class="gl sq" data-act="import" aria-label="Impor Excel atau CSV">${I("upload",19)}</button><button class="gl sq" data-go="set" aria-label="Pengaturan">${I("set",19)}</button></div>`;
+  const base=`<div class="trow"><img class="av" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23055847%22/%3E%3Cg%20transform%3D%22translate(64,64)%22%3E%3Cpath%20d%3D%22M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%22%20fill%3D%22%23c7efe6%22/%3E%3Cpath%20d%3D%22M62%20246l76-86%2058%2046%2086-102%22%20fill%3D%22none%22%20stroke%3D%22%23055847%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M224%20104h58v58%22%20fill%3D%22none%22%20stroke%3D%22%23055847%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E" alt="Logo"><div class="hi"><small>Selamat ${g}</small><b>${esc(cfg.store)}</b></div><button class="gl sq" data-act="import" aria-label="Impor Excel atau CSV">${I("upload",19)}</button><button class="gl sq" data-go="set" aria-label="Pengaturan">${I("set",19)}</button></div>`;
   if(tab!=="home")return base+`<div class="ttl">${TT[tab]}</div>`;
   const s=stats();
   return base+`<div class="bal"><small>Laba bersih</small><div class="big ${s.net<0?"neg":""}">${rp(s.net)}</div></div><div class="prow"><span class="pill">Dana pending <b>${rp(s.pend)}</b></span>${monthSel()}</div>
