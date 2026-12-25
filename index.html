@@ -219,7 +219,6 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--pine-2);font-size:13.5p
 .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
 .load-more{width:100%;margin-top:6px;background:var(--mint);color:var(--pine);border-color:var(--mint-2);font-weight:600}
 </style>
-<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <div class="app"><div id="hd" class="top"></div><div id="bn"></div><div id="view" class="sheetc"></div></div>
@@ -420,9 +419,10 @@ function importRows(rows){
     const nso=Math.abs(Math.round(parseNum(pickCol(row,["Biaya Pengoptimalan Penjualan Bersih (NSO)","diskon_komisi"]))));
     const voucherGmv=Math.abs(Math.round(parseNum(pickCol(row,["Voucher GMV Max"]))));
     const pajakGmv=Math.abs(Math.round(parseNum(pickCol(row,["Pajak penjualan atas voucher GMV Max"]))));
-    const komisiAfil=Math.abs(Math.round(parseNum(pickCol(row,["Komisi Iklan Toko afiliasi"]))));
+    const komisiAfil=Math.abs(Math.round(parseNum(pickCol(row,["Komisi Afiliasi","Komisi Iklan Toko afiliasi"]))));
     const komisiMitra=Math.abs(Math.round(parseNum(pickCol(row,["Komisi iklan toko Mitra Afiliasi"]))));
-    const iklan=komisiAfil+komisiMitra+Math.abs(Math.round(parseNum(pickCol(row,["iklan"]))));
+    const iklanManual=Math.abs(Math.round(parseNum(pickCol(row,["iklan"]))));
+    const iklan=nso+komisiAfil+komisiMitra+iklanManual;
     const feeTotal=Math.abs(Math.round(parseNum(pickCol(row,["Total Biaya"]))));
     const komisiPlat=Math.abs(Math.round(parseNum(pickCol(row,["Biaya komisi platform"]))));
     const komisiDin=Math.abs(Math.round(parseNum(pickCol(row,["Komisi dinamis"]))));
@@ -441,7 +441,7 @@ function importRows(rows){
         subtotalOverride:sub||old.subtotalOverride,
         logistik:ongkir||old.logistik,
         dk:nso||old.dk,
-        iklan:iklan||old.iklan,
+        iklan:iklan,
         refund:isRefund,
         fees,
         source:"tiktok_income"
