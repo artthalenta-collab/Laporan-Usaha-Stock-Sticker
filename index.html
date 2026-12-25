@@ -5,15 +5,6 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laporan Usaha Sticker</title>
-<!-- Meta Tag untuk Layar Utama / Homescreen HP (PWA) -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Laporan Sticker">
-<meta name="mobile-web-app-capable" content="yes">
-<!-- Ikon Logo #055847 dengan sticker & panah finansial putih -->
-<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%23055847%27/%3E%3Cg%20transform%3D%27translate(64%2C64)%27%3E%3Cpath%20d%3D%27M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%27%20fill%3D%27%23ffffff%27/%3E%3Cpath%20d%3D%27M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%27%20fill%3D%27%23c7efe6%27/%3E%3Cpath%20d%3D%27M62%20246l76-86%2058%2046%2086-102%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M224%20104h58v58%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/g%3E%3C/svg%3E">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%23055847%27/%3E%3Cg%20transform%3D%27translate(64%2C64)%27%3E%3Cpath%20d%3D%27M24%2016h280c22%200%2036%2014%2036%2036v188c-22%2044-56%2078-100%20100H24c-22%200-36-14-36-36V52c0-22%2014-36%2036-36z%27%20fill%3D%27%23ffffff%27/%3E%3Cpath%20d%3D%27M240%20340c4-56%2044-96%20100-100-22%2044-56%2078-100%20100z%27%20fill%3D%27%23c7efe6%27/%3E%3Cpath%20d%3D%27M62%20246l76-86%2058%2046%2086-102%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M224%20104h58v58%27%20fill%3D%27none%27%20stroke%3D%27%23055847%27%20stroke-width%3D%2730%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/g%3E%3C/svg%3E">
-  
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -77,10 +68,9 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px;font-weig
 .trow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .av{
   width:44px;height:44px;flex:none;border-radius:15px;
-  background:var(--card);
-  color:#02382e;display:grid;place-items:center;
-  box-shadow:0 6px 16px rgba(16,185,129,.25);
-  object-fit:cover;border:none;padding:0;
+  background:linear-gradient(135deg,#2dd4bf,#10b981);
+  color:#02382e;display:grid;place-items:center;font-weight:800;font-size:18px;
+  box-shadow:0 6px 16px rgba(16,185,129,.35);
 }
 .hi{flex:1;min-width:0;line-height:1.2}
 .hi small{opacity:.78;font-size:12px;display:block}
@@ -237,10 +227,10 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--pine-2);font-size:13.5p
 <input id="imp-file" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none">
 
 <script>
-const STORAGE_KEY="laporan_usaha_sticker_v2";
+const STORAGE_KEY="laporan_usaha_sticker_v3";
 const CAT0=[["ACAB",14,8],["AREMA",10,13],["PERSIJA",null,47],["PERSIB",null,8],["PERSEBAYA",6,9],["BRAND 1",null,7],["BRAND 2",null,7],["OASIS",5,4],["RACING",5,6],["AWAYDAY",10,7],["PSHT",null,6],["MU",2,4],["ARSENAL",2,4],["BARCA",4,4],["LIVERPOOL",3,5],["BERNADYA",2,2],["HINDIA",4,4],["GRAFFITI",11,5],["KALCER",3,5],["ONE PIECE",8,7],["TWO STROKE",8,5],["PERSIB ASIA",null,5]].map(([n,M,L])=>({n,M,L}));
 const DEF={store:"Toko Sticker",base:"2026-12-03",min:10,catalog:CAT0,rates:{komisi:10,dinamis:8,growth:2.5,pajak:0.5},proses:1250,packing:1000,dkPct:4.67,iklanPct:15.79,
- products:{L:{name:"Size L (A5)",price:16000,hpp:3500},M:{name:"Size M (A6)",price:12000,hpp:1750}}};
+ products:{L:{name:"Size L (A5)",price:16000,hpp:3600},M:{name:"Size M (A6)",price:12000,hpp:1800}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let cfg=clone(DEF),tab="home",month="all",flt="all",ordSearch="",ordLimit=60,sheet=null,editing=null,catIdx=null,lastDate="",lastLog=990,lastIds=[],lowOpen=false,cart=[],dr={};
 const D={orders:[],expenses:[],restocks:[]};
@@ -288,8 +278,6 @@ const ic={
 };
 const I=(n,z=21)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
 
-const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#055847"/><g transform="translate(64,64)"><path d="M24 16h280c22 0 36 14 36 36v188c-22 44-56 78-100 100H24c-22 0-36-14-36-36V52c0-22 14-36 36-36z" fill="#ffffff"/><path d="M240 340c4-56 44-96 100-100-22 44-56 78-100 100z" fill="#c7efe6"/><path d="M62 246l76-86 58 46 86-102" fill="none" stroke="#055847" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 104h58v58" fill="none" stroke="#055847" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
-const logo_b64 = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_SVG);
 /* Local Persistence */
 function merge(t,s){for(const k in s){if(Array.isArray(s[k]))t[k]=s[k];else if(s[k]&&typeof s[k]==="object")merge(t[k]=t[k]||{},s[k]);else t[k]=s[k]}}
 function persist(){
@@ -298,13 +286,16 @@ function persist(){
 }
 function loadLocal(){
   try{
-    const raw=localStorage.getItem(STORAGE_KEY);
+    const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("laporan_usaha_sticker_v2");
     if(!raw)return;
     const p=JSON.parse(raw);
     if(p.cfg){cfg=clone(DEF);merge(cfg,p.cfg)}
+    if(cfg.products&&cfg.products.L&&cfg.products.L.hpp===3500)cfg.products.L.hpp=3600;
+    if(cfg.products&&cfg.products.M&&cfg.products.M.hpp===1750)cfg.products.M.hpp=1800;
     if(Array.isArray(p.orders))D.orders=p.orders;
     if(Array.isArray(p.expenses))D.expenses=p.expenses;
     if(Array.isArray(p.restocks))D.restocks=p.restocks;
+    persist();
   }catch(e){}
 }
 loadLocal();
@@ -316,13 +307,37 @@ const subOf=o=>{
   const its=itemsOf(o);
   return its.reduce((a,i)=>a+(i.q*(cfg.products[i.s]?cfg.products[i.s].price:0)),0);
 };
+function inferItemsFromSubtotal(sub){
+  const s=num(sub);
+  if(s<=0)return[];
+  const pL=cfg.products.L.price||16000,pM=cfg.products.M.price||12000;
+  if(s%pL===0&&s%pM!==0)return[{c:"-",s:"L",q:s/pL}];
+  if(s%pM===0&&s%pL!==0)return[{c:"-",s:"M",q:s/pM}];
+  let best=null;
+  for(let qL=0;qL<=Math.floor(s/pL);qL++){
+    const rem=s-qL*pL;
+    if(rem%pM===0){
+      const qM=rem/pM,tot=qL+qM;
+      if(!best||tot<best.tot)best={tot,qL,qM};
+    }
+  }
+  if(best){
+    const arr=[];
+    if(best.qL)arr.push({c:"-",s:"L",q:best.qL});
+    if(best.qM)arr.push({c:"-",s:"M",q:best.qM});
+    return arr;
+  }
+  return[{c:"-",s:"L",q:Math.max(1,Math.round(s/pL))}];
+}
 function calc(o){
-  const r=cfg.rates,its=itemsOf(o),sub=subOf(o);
+  const r=cfg.rates,rawIts=itemsOf(o).filter(i=>i.q>0);
+  const its=rawIts.length?rawIts:(o.subtotalOverride?inferItemsFromSubtotal(o.subtotalOverride):[]);
+  const sub=subOf(o);
   const est=sub-(r.komisi+r.dinamis+r.growth+r.pajak)/100*sub-cfg.proses-(o.logistik||0)+(o.dk||0)-(o.iklan||0);
   const isRefund=!!o.refund;
   const settled=!isRefund&&o.actual!=null&&o.actual!=="";
   const payout=isRefund?0:(settled?num(o.actual):est);
-  const hpp=isRefund?0:(its.length&&!(its.length===1&&its[0].c==="-"&&its[0].q===0)?its.reduce((a,i)=>a+(i.q*(cfg.products[i.s]?cfg.products[i.s].hpp:0)),0)+cfg.packing:0);
+  const hpp=isRefund||!its.length?0:its.reduce((a,i)=>a+(i.q*(cfg.products[i.s]?cfg.products[i.s].hpp:0)),0)+cfg.packing;
   return{sub,est,payout,hpp,laba:payout-hpp,settled,isRefund,variance:settled?num(o.actual)-est:0};
 }
 const defaults=sub=>({dk:Math.round(sub*cfg.dkPct/100),iklan:Math.round(sub*cfg.iklanPct/100)});
@@ -563,7 +578,7 @@ function vSet(){
 const TT={ord:"Pesanan",stk:"Stok",fin:"Keuangan",set:"Pengaturan"};
 function topHtml(){
   const h=new Date().getHours(),g=h<11?"pagi":h<15?"siang":h<18?"sore":"malam";
-  const base=`<div class="trow"><img class="av" src="${logo_b64}" alt="Logo"><div class="hi"><small>Selamat ${g}</small><b>${esc(cfg.store)}</b></div><button class="gl sq" data-act="import" aria-label="Impor Excel atau CSV">${I("upload",19)}</button><button class="gl sq" data-go="set" aria-label="Pengaturan">${I("set",19)}</button></div>`;
+  const base=`<div class="trow"><div class="av">${esc((cfg.store||"T").trim().charAt(0).toUpperCase())}</div><div class="hi"><small>Selamat ${g}</small><b>${esc(cfg.store)}</b></div><button class="gl sq" data-act="import" aria-label="Impor Excel atau CSV">${I("upload",19)}</button><button class="gl sq" data-go="set" aria-label="Pengaturan">${I("set",19)}</button></div>`;
   if(tab!=="home")return base+`<div class="ttl">${TT[tab]}</div>`;
   const s=stats();
   return base+`<div class="bal"><small>Laba bersih</small><div class="big ${s.net<0?"neg":""}">${rp(s.net)}</div></div><div class="prow"><span class="pill">Dana pending <b>${rp(s.pend)}</b></span>${monthSel()}</div>
@@ -589,7 +604,6 @@ function renderSheet(){
   const el=$("#sheet");if(!sheet){el.innerHTML="";return}
   if(sheet==="guide"){
     el.innerHTML=ov("Panduan penggunaan",`<div class="gd">
-    <h3>0. Pasang di Layar Utama HP (Homescreen)</h3><ol><li>Buka di browser HP Anda (Safari di iOS atau Chrome di Android).</li><li>Ketuk tombol <b>Bagikan / Share</b> (di iOS) atau <b>Menu titik tiga</b> (di Android).</li><li>Pilih <b>Tambahkan ke Layar Utama (Add to Home Screen)</b>.</li><li>Aplikasi akan muncul di layar utama HP Anda dengan ikon sticker finansial emerald eksklusif dan berjalan mandiri layaknya aplikasi native!</li></ol>
     <h3>1. Impor Laporan TikTok (.xlsx / .csv)</h3><ol><li>Ketuk ikon upload di pojok kanan atas atau banner <b>Upload Laporan TikTok</b> di Beranda / Pesanan.</li><li>Pilih file <b>income_....xlsx</b> langsung dari Seller Center (sheet <i>Detail pesanan</i>) atau file CSV.</li><li>Sistem otomatis memperbarui <b>Order ID</b>, tanggal bayar/pesan, status <b>Settled / Refund</b>, ongkir, NSO, dan rincian potongan biaya.</li><li>Stok katalog tidak dikurangi otomatis oleh file income karena kolom produk di file tersebut kosong (<code>/</code>).</li></ol>
     <h3>2. Mencatat pesanan manual</h3><ol><li>Ketuk tombol <b>+</b> di tengah bawah, pilih katalog L/M, lalu simpan.</li></ol>
     <h3>3. Cadangan</h3><ol><li>Buka tab <b>Keuangan</b> untuk Ekspor CSV atau Cadangkan/Pulihkan JSON.</li></ol></div>`);return;
@@ -665,7 +679,7 @@ function act(a){
   else if(a==="save-s"){const v=id=>Number($("#s-"+id).value)||0;
     cfg.store=$("#s-store").value.trim()||DEF.store;cfg.min=v("min");cfg.rates={komisi:v("komisi"),dinamis:v("dinamis"),growth:v("growth"),pajak:v("pajak")};cfg.proses=v("proses");cfg.packing=v("pack");cfg.dkPct=v("dkPct");cfg.iklanPct=v("iklanPct");
     cfg.products.L.price=v("pL");cfg.products.L.hpp=v("hL");cfg.products.M.price=v("pM");cfg.products.M.hpp=v("hM");saveCfg();toast("Pengaturan tersimpan")}
-  else if(a==="json")exportAll();else if(a==="restore"){$("#rf").click()}else if(a==="csv")exportCsv();
+  else if(a==="json")exportAll();else if(a==="restore")$("#rf").click();else if(a==="csv")exportCsv();
 }
 function saveFile(name,text,mime){
   const b=new Blob([text],{type:mime});const u=URL.createObjectURL(b);
