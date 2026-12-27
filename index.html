@@ -5,7 +5,12 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laporan Usaha Sticker</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
 <style>
 :root{
   --pine:#02382e;
@@ -218,6 +223,49 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--pine-2);font-size:13.5p
 .search-box input{padding-left:38px;border-radius:99px}
 .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
 .load-more{width:100%;margin-top:6px;background:var(--mint);color:var(--pine);border-color:var(--mint-2);font-weight:600}
+
+/* Checklist & Bulk Actions */
+.tx.selecting{padding-left:10px}
+.tx.selected{border-color:var(--accent);background:#effaf6}
+.chk{
+  width:22px;height:22px;flex:none;border-radius:7px;
+  border:2px solid #9ab5ae;background:#fff;display:grid;place-items:center;
+  cursor:pointer;transition:all .15s ease;
+}
+.chk.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.chk svg{width:14px;height:14px}
+.bulk-bar{
+  position:sticky;top:8px;z-index:12;margin-bottom:10px;
+  background:var(--pine);color:#fff;border-radius:18px;padding:10px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:0 10px 24px rgba(2,56,46,.22);
+}
+.bulk-bar .row{gap:6px;flex-wrap:nowrap}
+.bulk-bar button{padding:6px 11px;border-radius:12px;font-size:12.5px;border:0;font-weight:600}
+.bulk-bar .b-del{background:#ef4444;color:#fff}
+.bulk-bar .b-sel{background:rgba(255,255,255,.16);color:#fff}
+.bulk-bar .b-cls{background:transparent;color:rgba(255,255,255,.8);padding:6px 8px}
+.bstock-row{
+  display:grid;grid-template-columns:1fr 74px 74px;gap:8px;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--ln);
+}
+.bstock-row:last-child{border-bottom:0}
+.bstock-row .nm{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bstock-row .nm small{display:block;font-weight:400;color:var(--mu);font-size:11.5px}
+.bstock-row input{height:38px;padding:6px 8px;text-align:center;font-size:13.5px;border-radius:10px}
+.bstock-head{
+  display:grid;grid-template-columns:1fr 74px 74px;gap:8px;
+  font-size:12px;font-weight:600;color:var(--mu);padding-bottom:6px;border-bottom:1.5px solid var(--ln);
+}
+.bstock-head span:not(:first-child){text-align:center}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+
+
+.tag.unmap{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;font-size:10.5px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+.bulk-bar{flex-wrap:wrap}
+.bulk-bar .b-ok{background:#10b981;color:#fff}
+.bulk-bar .b-cat{background:#0ea5e9;color:#fff}
+
 </style>
 </head>
 <body>
@@ -232,7 +280,7 @@ const CAT0=[["ACAB",14,8],["AREMA",10,13],["PERSIJA",null,47],["PERSIB",null,8],
 const DEF={store:"Toko Sticker",base:"2026-12-03",min:10,catalog:CAT0,rates:{komisi:10,dinamis:8,growth:2.5,pajak:0.5},proses:1250,packing:1000,dkPct:4.67,iklanPct:15.79,
  products:{L:{name:"Size L (A5)",price:16000,hpp:3600},M:{name:"Size M (A6)",price:12000,hpp:1800}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
-let cfg=clone(DEF),tab="home",month="all",flt="all",ordSearch="",ordLimit=60,sheet=null,editing=null,catIdx=null,lastDate="",lastLog=990,lastIds=[],lowOpen=false,cart=[],dr={};
+let cfg=clone(DEF),tab="home",month="all",flt="all",ordSearch="",ordLimit=60,selMode=false,selIds=new Set(),sheet=null,editing=null,catIdx=null,lastDate="",lastLog=990,lastIds=[],lowOpen=false,cart=[],dr={};
 const D={orders:[],expenses:[],restocks:[]};
 const $=s=>document.querySelector(s);
 const rp=n=>(n<0?"-":"")+"Rp"+Math.abs(Math.round(n||0)).toLocaleString("id-ID");
@@ -302,6 +350,11 @@ loadLocal();
 
 /* Calculations */
 const itemsOf=o=>o.items&&o.items.length?o.items:[{c:"-",s:"L",q:o.qL||0},{c:"-",s:"M",q:o.qM||0}].filter(i=>i.q>0);
+const isUnmapped=o=>{
+  if(o.refund)return false;
+  const its=itemsOf(o).filter(i=>i.q>0&&i.c!=="-");
+  return !!o.skipStock||!its.length;
+};
 const subOf=o=>{
   if(o.subtotalOverride!=null&&o.subtotalOverride!=="")return num(o.subtotalOverride);
   const its=itemsOf(o);
@@ -510,11 +563,14 @@ function lowBanner(){
 const GR=["linear-gradient(135deg,#055847,#0d9488)","linear-gradient(135deg,#02382e,#059669)","linear-gradient(135deg,#0f766e,#10b981)","linear-gradient(135deg,#115e59,#2dd4bf)","linear-gradient(135deg,#064e3b,#34d399)"];
 const gradOf=k=>GR[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%GR.length];
 const byNew=(a,b)=>(b.date||"").localeCompare(a.date||"")||(b.id>a.id?1:-1);
-function txRow(o){
+function txRow(o,allowSel=false){
   const c=calc(o),its=itemsOf(o),k=its[0]&&its[0].c!=="-"?its[0].c:(o.source==="tiktok_income"?"T":"#");
   const stTxt=c.isRefund?"Refund":(c.settled?"Settled":"Pending");
   const stCls=c.isRefund?"st-ref":(c.settled?"st-ok":"st-pen");
-  return`<div class="tx" data-edit="${esc(o.id)}"><div class="av2" style="background:${c.isRefund?"#dc2626":gradOf(k)}">${esc(k.charAt(0))}</div><div class="m"><b>${esc(itLabel(o))}</b><small>${fd(o.date)}${showId(o.id)?" · "+esc(o.id):""}</small></div><div class="r"><b class="${c.laba<0||c.isRefund?"neg":""}">${rp(c.isRefund?0:c.payout)}</b><small class="${stCls}">${stTxt}</small></div></div>`;
+  const isSel=selMode&&allowSel&&selIds.has(o.id);
+  const chkHtml=allowSel&&selMode?`<div class="chk ${isSel?"on":""}">${isSel?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':""}</div>`:"";
+  const actAttr=allowSel&&selMode?`data-toggle-sel="${esc(o.id)}"`:`data-edit="${esc(o.id)}"`;
+  return`<div class="tx ${allowSel&&selMode?"selecting":""} ${isSel?"selected":""}" ${actAttr}>${chkHtml}<div class="av2" style="background:${c.isRefund?"#dc2626":gradOf(k)}">${esc(k.charAt(0))}</div><div class="m"><b>${esc(itLabel(o))}${isUnmapped(o)?` <span class="tag unmap">Belum katalog</span>`:""}</b><small>${fd(o.date)}${showId(o.id)?" · "+esc(o.id):""}</small></div><div class="r"><b class="${c.laba<0||c.isRefund?"neg":""}">${rp(c.isRefund?0:c.payout)}</b><small class="${stCls}">${stTxt}</small></div></div>`;
 }
 function importBanner(){
   return`<div class="imp-card" data-act="import"><div class="imp-ic">${I("upload",20)}</div><div class="m"><b>Upload Laporan TikTok (.xlsx / .csv)</b><small>Otomatis update ID pesanan, settlement, ongkir & potongan biaya</small></div></div>`;
@@ -532,31 +588,37 @@ function vHome(){
   <div class="row sp"><h2>Pesanan terbaru</h2><button class="lnk2" data-go="ord">Lihat semua</button></div>${latest||'<p class="mu">Belum ada pesanan. Upload file Excel/CSV atau ketuk tombol + di bawah.</p>'}
   <h2>Per hari</h2>${days||'<p class="mu">Belum ada data.</p>'}${top?`<h2>Katalog terlaris</h2>${top}`:""}`;
 }
-function vOrd(){
+function getFilteredOrders(){
   const q=ordSearch.trim().toLowerCase();
-  const filtered=[...D.orders].filter(o=>{
+  return [...D.orders].filter(o=>{
     const c=calc(o);
     if(flt==="pen"&&(c.settled||c.isRefund))return false;
     if(flt==="set"&&!c.settled)return false;
     if(flt==="ref"&&!c.isRefund)return false;
+    if(flt==="unmap"&&!isUnmapped(o))return false;
     if(q&&!(String(o.id).toLowerCase().includes(q)||itLabel(o).toLowerCase().includes(q)||(o.date||"").includes(q)))return false;
     return true;
   }).sort(byNew);
-  const shown=filtered.slice(0,ordLimit).map(txRow).join("");
-  const seg=[["all","Semua"],["pen","Pending"],["set","Settled"],["ref","Refund"]].map(([k,l])=>`<button class="${flt===k?"on":""}" data-flt="${k}">${l}</button>`).join("");
+}
+function vOrd(){
+  const filtered=getFilteredOrders();
+  const shown=filtered.slice(0,ordLimit).map(o=>txRow(o,true)).join("");
+  const seg=[["all","Semua"],["unmap","Belum katalog"],["pen","Pending"],["set","Settled"],["ref","Refund"]].map(([k,l])=>`<button class="${flt===k?"on":""}" data-flt="${k}">${l}</button>`).join("");
+  const bulkBar=selMode?`<div class="bulk-bar"><span style="font-size:13px;font-weight:700">${selIds.size} dipilih</span><div class="row" style="flex-wrap:wrap"><button class="b-sel" data-act="sel-all">Semua</button><button class="b-cat" data-act="bulk-cat">Set Katalog</button><button class="b-ok" data-act="bulk-settle">Settled</button><button class="b-del" data-act="del-sel">Hapus</button><button class="b-cls" data-act="sel-mode">&times;</button></div></div>`:"";
   return`${importBanner()}
   <div class="search-box">${I("search",17)}<input id="ord-q" placeholder="Cari Order ID, katalog, atau tanggal..." value="${esc(ordSearch)}"></div>
-  <div class="seg">${seg}</div>
-  <div class="mu" style="margin:-4px 2px 10px">${filtered.length} pesanan ditemukan</div>
+  <div class="row sp" style="margin-bottom:8px"><div class="seg" style="margin:0">${seg}</div><button class="sm ${selMode?"pri":"mint-btn"}" data-act="sel-mode">${selMode?"Selesai":"Pilih"}</button></div>
+  ${bulkBar}
+  <div class="mu" style="margin:0 2px 10px">${filtered.length} pesanan ditemukan</div>
   ${shown||'<p class="mu">Tidak ada pesanan yang cocok.</p>'}
   ${filtered.length>ordLimit?`<button class="load-more" data-act="more">Muat lebih banyak (${filtered.length-ordLimit} tersisa)</button>`:""}
-  <p class="mu" style="margin-top:12px">Ketuk pesanan untuk mengubah, melihat rincian biaya TikTok, atau mengisi payout aktual.</p>`;
+  <p class="mu" style="margin-top:12px">${selMode?"Ketuk pesanan untuk mencentang lalu tekan Hapus.":"Ketuk pesanan untuk mengubah, melihat rincian biaya TikTok, atau mengisi payout aktual."}</p>`;
 }
 function vStk(){
   const m=smap(),tot=Object.values(m).reduce((a,b)=>a+b,0);
   const chip=(c,z)=>{if(c[z]==null)return`<span class="mu" style="min-width:56px;text-align:center">${z} -</span>`;const v=m[c.n+"|"+z];return`<span class="tag ${v<=0?"red":v<=cfg.min?"":"ok"}" style="min-width:56px;text-align:center">${z} ${v}</span>`};
   const rows=cfg.catalog.map((c,i)=>`<div class="li" data-cat="${i}"><div class="m"><b>${esc(c.n)}</b></div>${chip(c,"M")}${chip(c,"L")}</div>`).join("");
-  return`<div class="row sp" style="margin-top:6px"><h2 style="margin:0">Daftar katalog</h2><button class="pri" data-cat="new">+ Katalog</button></div><p class="mu" style="margin:6px 2px 10px">${cfg.catalog.length} katalog, total ${tot} lembar. Ketuk katalog untuk koreksi stok.</p>${rows}`;
+  return`<div class="row sp" style="margin-top:6px"><h2 style="margin:0">Daftar katalog</h2><div class="row" style="gap:6px"><button class="mint-btn sm" data-open="bstock">+ Stok Masal</button><button class="pri sm" data-cat="new">+ Katalog</button></div></div><p class="mu" style="margin:6px 2px 10px">${cfg.catalog.length} katalog, total ${tot} lembar. Ketuk katalog untuk koreksi stok.</p>${rows}`;
 }
 function vFin(){
   const s=stats(),pay=s.cair+s.pend,fee=s.feeSum||(s.omzet-pay-s.iklan);
@@ -566,6 +628,7 @@ function vFin(){
   <div class="card" style="margin-top:10px">${kv("Omzet (harga jual)",s.omzet)}${kv("Total biaya / potongan TikTok",-fee)}${kv("Iklan / komisi iklan",-s.iklan)}${kv("Payout (cair + pending)",pay,1)}${kv("HPP + packing",-s.hpp)}${kv("Laba kotor",s.laba,1)}${kv("Pengeluaran lain",-s.ex)}${kv("Laba bersih",s.net,1)}</div>
   <div class="card"><b>Catat pengeluaran</b><div class="form" style="margin-top:8px"><div><label>Tanggal</label><input id="x-date" type="date" value="${today()}"></div><div><label>Kategori</label><select id="x-cat"><option>Bahan baku</option><option>Iklan di luar GMV Max</option><option>Peralatan</option><option>Ongkir bahan</option><option>Lainnya</option></select></div><div><label>Nominal</label><input id="x-amt" type="number"></div><div><label>Catatan</label><input id="x-note"></div><div class="w"><button class="pri" data-act="save-x" style="width:100%">Simpan</button></div></div></div>
   ${rows}
+  <div class="card"><b style="font-size:14px;color:var(--pine)">Unduh Rekapan Penghasilan</b><div class="dl-grid"><button class="pri" data-act="export-pdf">Unduh PDF</button><button class="mint-btn" data-act="export-xlsx">Unduh Excel (.xlsx)</button></div><p class="mu" style="margin:6px 0 0">Mengikuti filter bulan yang dipilih (${month==="all"?"Semua waktu":month}).</p></div>
   <div class="card"><div class="row"><button class="mint-btn" data-act="import">Impor Excel / CSV</button><button data-act="csv">Ekspor CSV</button><button data-act="json">Cadangkan JSON</button><button data-act="restore">Pulihkan JSON</button></div><p class="mu" style="margin-top:8px">Semua data tersimpan di browser ini. Cadangkan JSON secara rutin sebelum ganti HP atau hapus cache.</p></div>`;
 }
 function vSet(){
@@ -608,6 +671,31 @@ function renderSheet(){
     <h3>1. Impor Laporan TikTok (.xlsx / .csv)</h3><ol><li>Ketuk ikon upload di pojok kanan atas atau banner <b>Upload Laporan TikTok</b> di Beranda / Pesanan.</li><li>Pilih file <b>income_....xlsx</b> langsung dari Seller Center (sheet <i>Detail pesanan</i>) atau file CSV.</li><li>Sistem otomatis memperbarui <b>Order ID</b>, tanggal bayar/pesan, status <b>Settled / Refund</b>, ongkir, NSO, dan rincian potongan biaya.</li><li>Stok katalog tidak dikurangi otomatis oleh file income karena kolom produk di file tersebut kosong (<code>/</code>).</li></ol>
     <h3>2. Mencatat pesanan manual</h3><ol><li>Ketuk tombol <b>+</b> di tengah bawah, pilih katalog L/M, lalu simpan.</li></ol>
     <h3>3. Cadangan</h3><ol><li>Buka tab <b>Keuangan</b> untuk Ekspor CSV atau Cadangkan/Pulihkan JSON.</li></ol></div>`);return;
+  }
+  if(sheet==="bulkcat"){
+    const catOpts=cfg.catalog.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join("");
+    el.innerHTML=ov(`Set Katalog Masal (${selIds.size} pesanan)`,`<p class="mu" style="margin-top:0">Pilih katalog, ukuran, dan jumlah per pesanan. Stok akan otomatis berkurang dari tanggal base (<code>${esc(cfg.base)}</code>).</p>
+    <div class="form">
+      <div class="w"><label>Katalog</label><select id="bc-cat">${catOpts}</select></div>
+      <div><label>Ukuran</label><select id="bc-size"><option value="L">Size L (A5)</option><option value="M">Size M (A6)</option></select></div>
+      <div><label>Qty per pesanan</label><input id="bc-qty" type="number" min="1" value="1"></div>
+    </div>
+    <button class="pri" data-act="save-bulkcat" style="width:100%;margin-top:14px">Terapkan ke ${selIds.size} Pesanan</button>`);
+    return;
+  }
+  if(sheet==="bstock"){
+    const m=smap();
+    const rowsHtml=cfg.catalog.map((c,i)=>{
+      const vL=m[c.n+"|L"]??0;
+      const vM=c.M!=null?(m[c.n+"|M"]??0):null;
+      return`<div class="bstock-row"><div class="nm">${esc(c.n)}<small>L: ${vL}${vM!=null?" · M: "+vM:""}</small></div>${vM!=null?`<input type="number" min="0" inputmode="numeric" placeholder="0" data-bs="${i}|M">`:`<div class="na">-</div>`}<input type="number" min="0" inputmode="numeric" placeholder="0" data-bs="${i}|L"></div>`;
+    }).join("");
+    el.innerHTML=ov("Tambah Stok Katalog Masal",`<p class="mu" style="margin-top:0">Isi jumlah <b>penambahan</b> stok (restock) untuk setiap katalog yang ingin ditambah. Kolom kosong/0 akan dilewati.</p>
+    <div class="form" style="margin-bottom:10px"><div class="w"><label>Tanggal restock</label><input id="bs-date" type="date" value="${today()}"></div></div>
+    <div class="bstock-head"><span>Katalog</span><span>+ Size M</span><span>+ Size L</span></div>
+    <div style="max-height:46vh;overflow:auto;margin-bottom:12px">${rowsHtml}</div>
+    <button class="pri" data-act="save-bstock" style="width:100%">Simpan Semua Penambahan Stok</button>`);
+    return;
   }
   if(sheet==="cat"){
     const nw=catIdx==="new",c=nw?{n:"",L:0,M:0}:cfg.catalog[catIdx],m=smap(),vL=nw?0:m[c.n+"|L"],vM=c.M==null?"":(nw?0:m[c.n+"|M"]);
@@ -659,7 +747,7 @@ function act(a){
     const o=readOrder();if(!o.items.length&&!editing)return toast("Pilih katalog dulu");
     const cl=o.id.replace(/[^A-Za-z0-9_-]/g,"");
     if(!editing&&cl&&D.orders.some(x=>x.id===cl))return toast("Order ID ini sudah ada");
-    const id=editing?editing.id:(cl||newId()),d={...(editing||{}),...o};delete d.id;
+    const id=editing?editing.id:(cl||newId()),d={...(editing||{}),...o};if(o.items.some(i=>i.q>0&&i.c!=="-"))d.skipStock=false;delete d.id;
     lastDate=o.date;if(o.logistik===990||o.logistik===690)lastLog=o.logistik;
     const names=o.items.map(i=>i.c+"|"+i.s);put("orders",id,d);
     if(editing){closeSheet();toast("Tersimpan")}
@@ -680,6 +768,74 @@ function act(a){
   else if(a==="save-s"){const v=id=>Number($("#s-"+id).value)||0;
     cfg.store=$("#s-store").value.trim()||DEF.store;cfg.min=v("min");cfg.rates={komisi:v("komisi"),dinamis:v("dinamis"),growth:v("growth"),pajak:v("pajak")};cfg.proses=v("proses");cfg.packing=v("pack");cfg.dkPct=v("dkPct");cfg.iklanPct=v("iklanPct");
     cfg.products.L.price=v("pL");cfg.products.L.hpp=v("hL");cfg.products.M.price=v("pM");cfg.products.M.hpp=v("hM");saveCfg();toast("Pengaturan tersimpan")}
+  else if(a==="sel-mode"){selMode=!selMode;selIds.clear();render()}
+  else if(a==="sel-all"){
+    const f=getFilteredOrders();
+    const allSelected=f.length>0&&f.every(o=>selIds.has(o.id));
+    if(allSelected)selIds.clear();else f.forEach(o=>selIds.add(o.id));
+    render();
+  }
+  else if(a==="bulk-cat"){
+    if(!selIds.size)return toast("Pilih minimal 1 pesanan dulu");
+    sheet="bulkcat";renderSheet();
+  }
+  else if(a==="save-bulkcat"){
+    const ci=num($("#bc-cat").value);
+    const sz=$("#bc-size").value;
+    const qty=Math.max(1,num($("#bc-qty").value)||1);
+    const c=cfg.catalog[ci];
+    if(!c)return toast("Katalog tidak valid");
+    if(sz==="M"&&c.M==null)return toast(`Katalog ${c.n} tidak punya ukuran M`);
+    let cnt=0;
+    D.orders.forEach(o=>{
+      if(selIds.has(o.id)&&!o.refund){
+        o.items=[{c:c.n,s:sz,q:qty}];
+        o.skipStock=false;
+        cnt++;
+      }
+    });
+    selIds.clear();selMode=false;persist();closeSheet();render();
+    toast(`${cnt} pesanan diatur ke ${c.n} ${sz} ×${qty}`);
+  }
+  else if(a==="bulk-settle"){
+    if(!selIds.size)return toast("Pilih minimal 1 pesanan dulu");
+    let cnt=0;
+    D.orders.forEach(o=>{
+      if(selIds.has(o.id)&&!o.refund&&(o.actual==null||o.actual==="")){
+        o.actual=Math.round(calc(o).est);
+        cnt++;
+      }
+    });
+    selIds.clear();selMode=false;persist();render();
+    toast(`${cnt} pesanan ditandai Settled`);
+  }
+  else if(a==="del-sel"){
+    if(!selIds.size)return toast("Pilih minimal 1 pesanan dulu");
+    if(!confirm(`Hapus ${selIds.size} pesanan yang dipilih?`))return;
+    D.orders=D.orders.filter(o=>!selIds.has(o.id));
+    const n=selIds.size;selIds.clear();selMode=false;persist();render();
+    toast(`${n} pesanan dihapus`);
+  }
+  else if(a==="save-bstock"){
+    const dt=$("#bs-date")?$("#bs-date").value||today():today();
+    let cnt=0,totQty=0;
+    document.querySelectorAll("[data-bs]").forEach(inp=>{
+      const q=num(inp.value);
+      if(q>0){
+        const [idxStr,z]=inp.dataset.bs.split("|");
+        const c=cfg.catalog[+idxStr];
+        if(c&&c[z]!=null){
+          put("restocks","r"+Date.now()+idxStr+z,{date:dt,c:c.n,s:z,qty:q,note:"restock masal"},true);
+          cnt++;totQty+=q;
+        }
+      }
+    });
+    if(!cnt)return toast("Isi minimal 1 jumlah penambahan stok");
+    persist();closeSheet();render();
+    toast(`Restock tersimpan: +${totQty} pcs di ${cnt} item`);
+  }
+  else if(a==="export-xlsx")exportExcel();
+  else if(a==="export-pdf")exportPdf();
   else if(a==="json")exportAll();else if(a==="restore")$("#rf").click();else if(a==="csv")exportCsv();
 }
 function saveFile(name,text,mime){
@@ -708,6 +864,122 @@ function exportCsv(){
   const L=[["order_id","tanggal","isi","subtotal","logistik","diskon_komisi","iklan","status","payout","hpp","laba"].join(",")].concat(D.orders.map(o=>{const c=calc(o);return[q(showId(o.id)),o.date,q(itLabel(o)),c.sub,o.logistik||0,o.dk||0,o.iklan||0,c.isRefund?"refund":(c.settled?"settled":"pending"),Math.round(c.payout),c.hpp,Math.round(c.laba)].join(",")}));
   saveFile("pesanan-"+today()+".csv",L.join("\n"),"text/csv");toast("CSV diunduh");
 }
+function exportExcel(){
+  if(typeof XLSX==="undefined")return toast("Library Excel belum termuat (cek koneksi internet)");
+  const s=stats(),pay=s.cair+s.pend,fee=s.feeSum||(s.omzet-pay-s.iklan);
+  const periodLabel=month==="all"?"Semua Waktu":month;
+  const wb=XLSX.utils.book_new();
+  const sumRows=[
+    ["REKAPAN PENGHASILAN - "+cfg.store],
+    ["Periode",periodLabel],
+    ["Tanggal Unduh",today()],
+    [],
+    ["Komponen","Nominal (Rp)"],
+    ["Jumlah Pesanan",s.n],
+    ["Pesanan Refund",s.refund],
+    ["Omzet (Harga Jual)",Math.round(s.omzet)],
+    ["Total Biaya / Potongan TikTok",-Math.round(fee)],
+    ["Iklan (NSO + Komisi Afiliasi)",-Math.round(s.iklan)],
+    ["Dana Cair",Math.round(s.cair)],
+    ["Dana Pending",Math.round(s.pend)],
+    ["Total Payout (Cair + Pending)",Math.round(pay)],
+    ["HPP + Packing",-Math.round(s.hpp)],
+    ["Laba Kotor",Math.round(s.laba)],
+    ["Pengeluaran Lain",-Math.round(s.ex)],
+    ["Laba Bersih",Math.round(s.net)]
+  ];
+  const wsSum=XLSX.utils.aoa_to_sheet(sumRows);
+  wsSum["!cols"]=[{wch:34},{wch:20}];
+  XLSX.utils.book_append_sheet(wb,wsSum,"Ringkasan");
+
+  const ordRows=D.orders.filter(o=>inM(o.date)).sort(byNew).map(o=>{
+    const c=calc(o);
+    return{
+      "Order ID":showId(o.id)||o.id,
+      "Tanggal":o.date,
+      "Isi Pesanan":itLabel(o),
+      "Status":c.isRefund?"Refund":(c.settled?"Settled":"Pending"),
+      "Subtotal":Math.round(c.sub),
+      "Logistik":Math.round(o.logistik||0),
+      "NSO / Diskon Komisi":Math.round(o.dk||0),
+      "Iklan":Math.round(o.iklan||0),
+      "Payout":Math.round(c.isRefund?0:c.payout),
+      "HPP + Packing":Math.round(c.hpp),
+      "Laba":Math.round(c.laba)
+    };
+  });
+  const wsOrd=XLSX.utils.json_to_sheet(ordRows.length?ordRows:[{"Info":"Tidak ada pesanan pada periode ini"}]);
+  wsOrd["!cols"]=[{wch:22},{wch:12},{wch:28},{wch:10},{wch:14},{wch:12},{wch:18},{wch:12},{wch:14},{wch:14},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,wsOrd,"Detail Pesanan");
+
+  const expRows=D.expenses.filter(e=>inM(e.date)).map(e=>({
+    "Tanggal":e.date,"Kategori":e.cat,"Nominal":Math.round(e.amount),"Catatan":e.note||""
+  }));
+  const wsExp=XLSX.utils.json_to_sheet(expRows.length?expRows:[{"Info":"Tidak ada pengeluaran pada periode ini"}]);
+  wsExp["!cols"]=[{wch:12},{wch:24},{wch:15},{wch:30}];
+  XLSX.utils.book_append_sheet(wb,wsExp,"Pengeluaran");
+
+  XLSX.writeFile(wb,`rekapan-penghasilan-${periodLabel.replace(/\s+/g,"-").toLowerCase()}-${today()}.xlsx`);
+  toast("Rekapan Excel (.xlsx) diunduh");
+}
+function exportPdf(){
+  if(!window.jspdf||!window.jspdf.jsPDF)return toast("Library PDF belum termuat (cek koneksi internet)");
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:"p",unit:"mm",format:"a4"});
+  const s=stats(),pay=s.cair+s.pend,fee=s.feeSum||(s.omzet-pay-s.iklan);
+  const periodLabel=month==="all"?"Semua Waktu":month;
+
+  doc.setFillColor(2,56,46);
+  doc.rect(0,0,210,30,"F");
+  doc.setTextColor(255,255,255);
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(16);
+  doc.text("REKAPAN PENGHASILAN - "+cfg.store,14,13);
+  doc.setFont("helvetica","normal");
+  doc.setFontSize(10);
+  doc.text(`Periode: ${periodLabel}   |   Tanggal Unduh: ${today()}`,14,22);
+
+  doc.setTextColor(10,37,32);
+  doc.autoTable({
+    startY:36,
+    head:[["Komponen Ringkasan","Nominal"]],
+    body:[
+      ["Jumlah Pesanan",`${s.n} order (${s.refund} refund)`],
+      ["Omzet (Harga Jual)",rp(s.omzet)],
+      ["Total Biaya / Potongan TikTok",rp(-fee)],
+      ["Iklan (NSO + Komisi Afiliasi)",rp(-s.iklan)],
+      ["Dana Cair",rp(s.cair)],
+      ["Dana Pending",rp(s.pend)],
+      ["Total Payout (Cair + Pending)",rp(pay)],
+      ["HPP + Packing",rp(-s.hpp)],
+      ["Laba Kotor",rp(s.laba)],
+      ["Pengeluaran Lain",rp(-s.ex)],
+      ["Laba Bersih",rp(s.net)]
+    ],
+    theme:"grid",
+    headStyles:{fillColor:[5,88,71],textColor:[255,255,255],fontStyle:"bold"},
+    styles:{fontSize:9.5,cellPadding:3},
+    columnStyles:{1:{halign:"right",fontStyle:"bold"}}
+  });
+
+  const ordData=D.orders.filter(o=>inM(o.date)).sort(byNew).map(o=>{
+    const c=calc(o);
+    return[fd(o.date),showId(o.id)||o.id.slice(0,12),itLabel(o).slice(0,22),c.isRefund?"Refund":(c.settled?"Settled":"Pending"),rp(c.sub),rp(c.isRefund?0:c.payout),rp(c.laba)];
+  });
+  if(ordData.length){
+    doc.autoTable({
+      startY:doc.lastAutoTable.finalY+10,
+      head:[["Tgl","Order ID","Pesanan","Status","Subtotal","Payout","Laba"]],
+      body:ordData,
+      theme:"striped",
+      headStyles:{fillColor:[2,56,46],textColor:[255,255,255],fontSize:8},
+      styles:{fontSize:7.5,cellPadding:2},
+      columnStyles:{4:{halign:"right"},5:{halign:"right"},6:{halign:"right"}}
+    });
+  }
+  doc.save(`rekapan-penghasilan-${periodLabel.replace(/\s+/g,"-").toLowerCase()}-${today()}.pdf`);
+  toast("Rekapan PDF diunduh");
+}
 function delTap(t,key){
   if(t.dataset.arm){clearTimeout(+t.dataset.arm);const i=key.indexOf(":"),c=key.slice(0,i),id=key.slice(i+1);
     if(c==="cat"){cfg.catalog.splice(+id,1);saveCfg();closeSheet();toast("Katalog dihapus")}else{remove(c,id);if(sheet==="order")closeSheet()}return}
@@ -716,11 +988,12 @@ function delTap(t,key){
 
 document.addEventListener("click",e=>{
   if(e.target.classList&&e.target.classList.contains("ov"))return closeSheet();
-  const t=e.target.closest("[data-go],[data-open],[data-edit],[data-cat],[data-close],[data-del],[data-add],[data-inc],[data-dec],[data-act],[data-flt]");if(!t)return;const d=t.dataset;
+  const t=e.target.closest("[data-toggle-sel],[data-go],[data-open],[data-edit],[data-cat],[data-close],[data-del],[data-add],[data-inc],[data-dec],[data-act],[data-flt]");if(!t)return;const d=t.dataset;
   if(d.go){tab=d.go;if(d.flt)flt=d.flt;ordLimit=60;render();scrollTo({top:0,behavior:"smooth"})}
   else if(d.flt){flt=d.flt;ordLimit=60;render()}
   else if(d.open==="order")openOrder(null);
   else if(d.open){sheet=d.open;renderSheet()}
+  else if(d.toggleSel){if(selIds.has(d.toggleSel))selIds.delete(d.toggleSel);else selIds.add(d.toggleSel);render()}
   else if(d.edit)openOrder(D.orders.find(o=>o.id===d.edit));
   else if(d.cat)openCat(d.cat==="new"?"new":+d.cat);
   else if(d.close!==undefined)closeSheet();
